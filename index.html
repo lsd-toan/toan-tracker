@@ -137,6 +137,11 @@
   .row.pill .chev{padding:10px;margin:-10px -8px -10px -6px;border-radius:50%}
   .row.pill .chev:active{background:color-mix(in srgb,var(--pc) 20%,transparent)}
   .row .chev.up{transform:rotate(180deg);color:var(--text)}
+  .row .flip{display:flex;padding:9px;margin:-9px -7px -9px -5px;border-radius:50%;color:var(--text)}
+  .row .flip svg{width:24px;height:24px;transition:transform .3s ease}
+  .row .flip:active{background:color-mix(in srgb,var(--cc,var(--text)) 18%,transparent)}
+  .row.hdr{cursor:default}
+  .row.hdr .pct{display:none}
   .row .dot.dr{margin-left:-4px}
   .rt{flex:0 0 100%;display:grid;grid-template-columns:1fr auto 1fr;column-gap:10px;padding:5px 0 0 22px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
   .rt>span{overflow:hidden;text-overflow:ellipsis}
@@ -239,6 +244,9 @@
   .beat.l0.on{background:transparent;border-color:var(--muted)}
   .volrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
   .volrow svg{flex:none}
+  .hapbtn{flex:none;width:40px;height:40px;margin:-8px 0;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);transition:color .2s ease,background .2s ease}
+  .hapbtn svg{width:22px;height:22px}
+  .hapbtn.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
   input[type=range]{width:100%;height:24px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;--fill:50%}
   input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
     background:linear-gradient(90deg,color-mix(in oklab,var(--accent) 55%,#000),var(--accent)) 0 0/var(--fill) 100% no-repeat,var(--line)}
@@ -313,6 +321,9 @@
   .mini .sb{width:30px;height:30px;border-radius:50%;background:var(--surface2);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
   .mini .sb:active{background:var(--line)}
   .mini .val{min-width:84px;text-align:center;font-size:13px;font-weight:500;color:var(--text)}
+  .amtrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 20px}
+  .amtbox{width:120px;text-align:center}
+  .amtnum{color:var(--text)}
   .addbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .addbtns button{padding:11px 0;border-radius:12px;background:var(--surface2);font-size:14px;font-weight:600}
   .addbtns button:active{background:var(--line)}
@@ -394,6 +405,8 @@
   .suk{font-size:10.5px;letter-spacing:.24em;color:var(--muted);margin-bottom:10px}
   .sut{margin:0 0 14px;font-family:var(--disp);font-weight:300;font-size:30px;letter-spacing:.14em;line-height:1.15;background:linear-gradient(120deg,#7c8594 0%,#ffffff 55%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .sux{font-size:13px;letter-spacing:.06em;line-height:1.55;color:var(--text);margin-bottom:22px}
+  .sux p{margin:0 0 14px}
+  .sux p:last-child{margin:0}
   .such{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .such.one{grid-template-columns:1fr}
   .such button{height:48px;border-radius:24px;border:1.5px solid var(--line);font-size:13px;letter-spacing:.1em;color:var(--muted);background:transparent}
@@ -408,7 +421,7 @@
   .suring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .suring b{font-family:var(--disp);font-weight:300;font-size:28px;color:var(--text)}
   .suring span{font-size:9px;letter-spacing:.2em;color:var(--muted)}
-  .sutrow{display:grid;grid-template-columns:12px 1fr 34px 46px 34px;align-items:center;gap:10px;height:38px;padding:0 4px}
+  .sutrow{display:grid;grid-template-columns:12px 1fr 34px 52px 34px;align-items:center;gap:10px;height:38px;padding:0 4px}
   .sutrow i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
   .sutrow .sun2{font-size:13px;letter-spacing:.1em;color:var(--text)}
   .sutrow b{font-weight:500;font-size:15px;text-align:center;color:var(--text)}
@@ -464,6 +477,12 @@
   .bars{display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:18px}
   .bars.show{display:flex}
   .bbox{width:100%;max-width:420px;background:var(--surface2);border:2px solid #aeb5c0;border-radius:var(--r-card);padding:20px 16px 14px;text-align:center;animation:celepop .4s cubic-bezier(.2,.9,.3,1.15) both}
+  .bnav{display:flex;align-items:center;gap:6px}
+  .bhead{flex:1;min-width:0}
+  .bstep{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--text)}
+  .bstep svg{width:26px;height:26px}
+  .bstep:active{background:var(--line)}
+  .bstep:disabled{opacity:.2}
   .bk{font-size:11px;letter-spacing:.24em;color:var(--muted)}
   .bt{margin-top:6px;font-family:var(--disp);font-size:30px;font-weight:300;letter-spacing:.08em;color:var(--text)}
   .bs{margin-top:2px;font-size:11px;letter-spacing:.14em;color:var(--muted)}
@@ -594,6 +613,12 @@
   .row.pill.ehd .chev{transition:transform .15s ease}
   .row.pill.ehd.open .chev{transform:rotate(180deg);color:var(--text)}
   .editing .catblk{border-bottom:0}
+  .pgraph{margin:6px 4px 4px 18px;padding:10px 12px 6px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+  .pgk{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:4px}
+  .pgk span:last-child{color:var(--text);text-align:right}
+  .pgraph svg{display:block;width:100%;height:auto}
+  .pgt{font-size:8.5px;letter-spacing:.08em;fill:#8a93a0;text-transform:uppercase}
+  .pgnone{font-size:11px;letter-spacing:.06em;line-height:1.5;color:var(--muted);padding:4px 0 6px}
   .tlist{margin:0 0 6px}
   .tlist .row.pill{margin:0 0 8px}
   .tlist .titems{margin:-2px 0 10px 18px}
@@ -680,8 +705,8 @@
     <div class="top">
       <div class="titlewrap"><h1 id="title" class="logo" aria-label="TOAN TRACKER"><span class="lg-line" aria-hidden="true"><span>T</span><svg class="lg-wheel" id="lgPie" viewBox="0 0 24 24" fill="none"></svg><span>A</span><span>N</span><span class="lg-gap"></span><span class="lg-m">T</span><span class="lg-m">R</span><span class="lg-m">A</span><span class="lg-m">C</span><span class="lg-m">K</span><span class="lg-m">E</span><span class="lg-m">R</span></span></h1></div>
       <div class="ftitle" id="ftitle" aria-hidden="true"></div>
-      <button class="iconbtn catback" id="catBack" aria-label="Back to all categories"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg><svg width="19.8" height="19.8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><path d="M12.00 6.60L12.00 3.00"/><path d="M16.42 15.10L19.37 17.16"/><path d="M7.58 15.10L4.63 17.16"/></svg></button>
-      <button class="iconbtn" id="menuBtn" aria-label="Edit categories and goals" aria-haspopup="true">
+      <button class="iconbtn catback" id="catBack" aria-label="Back to all subjects"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg><svg width="19.8" height="19.8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.4"/><path d="M12.00 6.60L12.00 3.00"/><path d="M16.42 15.10L19.37 17.16"/><path d="M7.58 15.10L4.63 17.16"/></svg></button>
+      <button class="iconbtn" id="menuBtn" aria-label="Menu" aria-haspopup="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
       </button>
       <div class="menu" id="menu" role="menu">
@@ -707,8 +732,8 @@
 
     <div class="hsp" style="--min:22px"></div>
     <div class="chart">
-      <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Practice time by category"></svg>
-      <button type="button" class="corner cl icn" id="goalW" aria-label="Practice duration (tap to see or set it)"><span class="cvr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span></button>
+      <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Practice time by subject"></svg>
+      <button type="button" class="corner cl icn" id="goalW" aria-label="Practice amount (tap to see or set it)"><span class="cvr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span></button>
       <button type="button" class="corner cr icn" id="gtW" aria-label="Strings (tap to see hours played on them)"><span class="cvr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M8 2.5v19M12 2.5v19M16 2.5v19"/></svg></span></button>
       <button type="button" class="corner cl cb icn" id="streakW" aria-label="Day streak (tap to see it)"><span class="cvr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><text id="streakNum" x="12" y="18.6" text-anchor="middle" font-size="8" font-weight="600" fill="currentColor" stroke="none" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">0</text></svg><span class="cv" id="streakV">0 days</span></span><span class="ck">Day streak</span></button>
       <button class="corner cr cb icn" id="avgW" aria-label="Average practice per day (tap for the bar graph)"><span class="cvr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20v-7M9.5 20V6M14.5 20v-10M19.5 20v-4"/><path d="M2.5 20h19"/></svg><span class="cv" id="avgV">—</span></span><span class="ck" id="avgK">Average / day ›</span></button>
@@ -782,6 +807,8 @@
         <div class="volrow">
           <svg width="19.8" height="19.8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
           <input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume">
+          <button type="button" class="hapbtn clickonly" id="hapBtn" role="switch" aria-checked="false" aria-label="Vibrate to the beat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M3.5 8v8M20.5 8v8"/></svg></button>
+          <label id="hapTick" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1" aria-hidden="true"></label>
         </div>
         </div>
       <div class="dock">
@@ -838,7 +865,7 @@
 <div class="setup" id="sharePg" role="dialog" aria-modal="true" aria-labelledby="shT"><button type="button" class="suskip" id="shClose">Close</button><div class="sumain shmain"><div class="suk">Share</div><h2 class="sut" id="shT">This week</h2><div class="pmseg shr" id="shRange"><button type="button" data-r="day">Day</button><button type="button" data-r="week">Week</button><button type="button" data-r="month">Month</button></div><div class="shcar" id="shPics"></div><div class="sudots shdots" id="shDots"></div><div class="sk">Clean recordings</div><div id="shRecs"></div></div><div class="sufoot"><div class="shsum" id="shSum"></div><div class="subtns"><button type="button" class="sunext" id="shGo">Share</button></div></div></div>
 <div class="tour" id="tour" role="dialog" aria-modal="true" aria-live="polite"><svg id="tourSvg"></svg><div class="tourpill" id="tourPill"><div id="tourText"></div><div class="tourn" id="tourN"></div></div></div>
 <div class="cele" id="cele" role="dialog" aria-modal="true"><div class="cbox"><div class="ck" id="celeK"></div><div class="cbig" id="celeT"></div><div class="csub" id="celeS"></div><div class="ctip" id="celeTip"></div><div class="cplay" id="celePlay"></div><button class="cok" id="celeOk">Nice</button></div></div>
-<div class="bars" id="bars" role="dialog" aria-modal="true" aria-labelledby="barsK"><div class="bbox"><div class="bk" id="barsK"></div><div class="bt" id="barsT"></div><div class="bs" id="barsS"></div><div class="bchart" id="barsChart"></div><div class="btip" id="barsTip"></div><div class="bleg" id="barsLeg"></div><button class="cok" id="barsOk">Close</button></div></div>
+<div class="bars" id="bars" role="dialog" aria-modal="true" aria-labelledby="barsK"><div class="bbox"><div class="bnav"><button type="button" class="bstep" id="barsPrev" aria-label="Earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button><div class="bhead"><div class="bk" id="barsK"></div><div class="bt" id="barsT"></div><div class="bs" id="barsS"></div></div><button type="button" class="bstep" id="barsNext" aria-label="Later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="bchart" id="barsChart"></div><div class="btip" id="barsTip"></div><div class="bleg" id="barsLeg"></div><button class="cok" id="barsOk">Close</button></div></div>
 <div class="bars" id="strPop" role="dialog" aria-modal="true" aria-labelledby="strK"><div class="bbox"><div class="bk" id="strK">Strings</div><div class="bt" id="strHrs">0m</div><div class="bs" id="strSub">played on these strings</div><div class="sbar"><i id="strFill"></i></div><div class="sdue"><button type="button" class="sb" id="strDn" aria-label="Remind sooner">&minus;</button><span id="strDue">Change around 30 hours</span><button type="button" class="sb" id="strUp" aria-label="Remind later">+</button></div><button type="button" class="snote" id="strNote">Add string type</button><button class="cok" id="strChanged">Changed strings</button><button type="button" class="sclose" id="strClose">Close</button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="mbox">
@@ -871,7 +898,7 @@
   var KEY = 'woodshed.v1';
   // RESET_ON_NEW_BUILD true: a new BUILD clears saved data once, so the build opens like a first launch (for testing).
   // Keep it false for builds people use: their practice data is kept across updates.
-  var BUILD = '17.0-6';
+  var BUILD = '17.0-12';
   var RESET_ON_NEW_BUILD = false; // OFF: saved practice data is kept when a new build is uploaded
   // ON while testing: each new BUILD opens with setup and every tour again, and keeps all practice data. Set false before release.
   var INTRO_ON_NEW_BUILD = true;
@@ -942,7 +969,7 @@
         var ids = {}; out.cats.forEach(function(c){ ids[c.id] = 1; });
         out.log = log.filter(function(e){ return e && ids[e.c] && isFinite(e.ms) && e.ms > 0 && isFinite(e.t); });
         var sids = {}; out.cats.forEach(function(c){ (c.subs || []).forEach(function(x){ sids[c.id + '/' + x.id] = 1; }); });
-        out.log.forEach(function(e){ if(e.s && !sids[e.c + '/' + e.s]) delete e.s; });
+        out.log.forEach(function(e){ if(e.s && e.s !== DEL && !sids[e.c + '/' + e.s]) e.s = DEL; });
         delete out.times; delete out.ex; delete out.view;
         if(!Array.isArray(out.pattern) || out.pattern.length < 12) out.pattern = d.pattern;
         out.beats = clamp(Math.round(+out.beats) || 4, 1, 12);
@@ -958,7 +985,7 @@
         if(!out.tour || typeof out.tour !== 'object') out.tour = {};
         if(out.setupDone === undefined && out.log.length) out.setupDone = true;
         try{ if(INTRO_ON_NEW_BUILD && localStorage.getItem(KEY + '.build') !== BUILD){ out.setupDone = false; out.tour = {}; out.stSeen = {}; } }catch(e){}
-        if(!(out.dailyGoal > 0)) delete out.dailyGoal;
+        if(!(out.dailyGoal >= 0)) delete out.dailyGoal;
         if(out.unit !== 'auto' && !UNITS[out.unit]) out.unit = 'auto';
         // goals can never total more than 100%
         var room = 100;
@@ -1008,6 +1035,9 @@
   function subsOf(c){ return (c && c.subs) || []; }
   // practice in a category that is not in one of its exercises: shown as its first exercise (renameable)
   function genName(c){ return (c && c.gen) || 'Exercise 1'; }
+  // time from deleted exercises stays in the subject as an unnamed section of its gauge (no row, nothing to practice)
+  var DEL = '~del';
+  function delColor(c){ var p = hexToHsl(c.color); return hslToHex(p.h, p.s * 0.22, 0.42); }
   function subById(c, id){ return subsOf(c).filter(function(x){ return x.id === id; })[0] || null; }
 
   // time signature: accent the first beat of each group (e.g. 6/8 = 3+3, 7/8 = 2+2+3)
@@ -1056,7 +1086,7 @@
   }
   // time per subsection within a category since `start`; key '' = General (not in any subsection)
   function subTimes(c, start){
-    var m = {'':0}; subsOf(c).forEach(function(x){ m[x.id] = 0; });
+    var m = {'':0}; m[DEL] = 0; subsOf(c).forEach(function(x){ m[x.id] = 0; });
     store.log.forEach(function(e){
       if(e.c === c.id && e.t >= start){ var k = (e.s && m[e.s] !== undefined) ? e.s : ''; m[k] += e.ms; }
     });
@@ -1297,7 +1327,7 @@
       return;
     }
     $('hint').style.display = !store.cats.length ? '' : 'none';
-    $('hint').textContent = 'Add your first category to get started';
+    $('hint').textContent = 'Add your first subject to get started';
     markDue();
     glowDots();
   }
@@ -1402,21 +1432,19 @@
   function goalText(ms){ var m = Math.round(ms / 60000); return store.unit === 'auto' ? (m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + m % 60 + 'm' : '') : m + 'm') : fmt(ms); }
   $('goalW').addEventListener('click', function(e){ e.stopPropagation();
     if(editing || expandedCat()) return;
-    var cur = store.dailyGoal || 0, prog = '';
-    if(cur > 0){
-      var gms = cur * goalDays(store.range) * 60000, pc = Math.round(homeTotal / gms * 100);
-      prog = {day:'Today', week:'This week', month:'This month', year:'This year', all:'All time'}[store.range] + ': ' + fmt(homeTotal) + ' of ' + goalText(gms) + ' · ' + pc + '%' + (pc >= 100 ? ' ✓' : '') + '. ';
-    }
-    dialog({title:'Practice duration', accent:'#d5dae2', text:prog + 'Enter daily practice duration.',
-      input:{value:cur ? (cur % 60 === 0 && cur >= 60 ? (cur / 60) + 'h' : String(cur)) : '', mode:'text'}, ok:'Set', onOk:function(v){
-      var t = String(v).trim().toLowerCase().replace(/\s/g, ''), mins = 0;
-      if(t){
-        var mm = t.match(/^(\d+(?:\.\d+)?)(h|hr|hrs|hours?|m|min|mins)?$/);
-        if(!mm) return;
-        mins = parseFloat(mm[1]) * (mm[2] && mm[2][0] === 'h' ? 60 : 1);
-      }
-      if(mins > 0 && mins <= 1440) store.dailyGoal = Math.round(mins); else if(!(mins > 0)) delete store.dailyGoal;
-      save(); renderHome();
+    var val = typeof store.dailyGoal === 'number' ? store.dailyGoal : 30;
+    var row = document.createElement('div'); row.className = 'amtrow';
+    row.innerHTML = '<button type="button" class="rb" aria-label="Less">&minus;</button><div class="amtbox"><input class="bpmnum amtnum" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done" autocomplete="off" aria-label="Minutes a day"><div class="bpmcap">Minutes a day</div></div><button type="button" class="rb" aria-label="More">+</button>';
+    var inp = row.querySelector('input'), bt = row.querySelectorAll('.rb');
+    function show(){ inp.value = val; }
+    function step(d){ val = clamp(Math.round((val + d) / 5) * 5, 0, 600); show(); }
+    holdable(bt[0], function(){ step(-5); }); holdable(bt[1], function(){ step(5); });
+    inp.addEventListener('input', function(){ var d = inp.value.replace(/\D/g, '').slice(0, 3); if(d !== inp.value) inp.value = d; var v = parseInt(d, 10); if(v >= 0) val = Math.min(600, v); });
+    inp.addEventListener('blur', show);
+    inp.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') inp.blur(); });
+    show();
+    dialog({title:'Practice amount', accent:'#d5dae2', top:row, ok:'Set', onOk:function(){
+      store.dailyGoal = clamp(Math.round(val), 0, 600); save(); renderHome();
     }});
   });
   setInterval(function(){ if(!inPractice && !tourOn) renderCorners(expandedCat()); }, 30000);
@@ -1543,7 +1571,7 @@
     }
 
     if(!n){
-      ring(bg, '#5b6472', 0, C, 0, 'Add your first category', function(){ askNewCat(); });
+      ring(bg, '#5b6472', 0, C, 0, 'Add your first subject', function(){ askNewCat(); });
     }
 
     var geo = null, mainLead = [];
@@ -1568,9 +1596,10 @@
     });
 
     // daily goal ring: inside the pie, around the total; fills as practice is logged toward the goal for this period
-    svg.parentNode.classList.toggle('hasprog', !ex && store.dailyGoal > 0);
-    if(!ex && store.dailyGoal > 0){
-      var GR = 44, GW = 5.5, GC = 2 * Math.PI * GR, gms = store.dailyGoal * goalDays(store.range) * 60000, gf = Math.min(1, total / gms);
+    var hasAmt = typeof store.dailyGoal === 'number' && store.dailyGoal >= 0;
+    svg.parentNode.classList.toggle('hasprog', !ex && hasAmt);
+    if(!ex && hasAmt){
+      var GR = 44, GW = 5.5, GC = 2 * Math.PI * GR, gms = store.dailyGoal * goalDays(store.range) * 60000, gf = gms > 0 ? Math.min(1, total / gms) : 0;
       var pg = document.createElementNS(NS, 'linearGradient'); pg.setAttribute('id', 'progG'); pg.setAttribute('x1', '0'); pg.setAttribute('y1', '0'); pg.setAttribute('x2', '1'); pg.setAttribute('y2', '1');
       [[0, '#7c8594'], [0.6, '#ffffff'], [1, '#ffffff']].forEach(function(st){ var e = document.createElementNS(NS, 'stop'); e.setAttribute('offset', st[0]); e.setAttribute('stop-color', st[1]); pg.appendChild(e); });
       defs.appendChild(pg);
@@ -1583,7 +1612,7 @@
         gp.setAttribute('stroke', 'url(#progG)'); gp.setAttribute('stroke-width', GW);
         gp.setAttribute('stroke-dasharray', (gf * GC).toFixed(2) + ' ' + GC.toFixed(2));
         gp.setAttribute('transform', 'rotate(-90 100 100)');
-        gp.setAttribute('role', 'img'); gp.setAttribute('aria-label', Math.round(gf * 100) + '% of your practice duration for this period');
+        gp.setAttribute('role', 'img'); gp.setAttribute('aria-label', Math.round(gf * 100) + '% of your practice amount for this period');
         bg.appendChild(gp);
       }
     }
@@ -1597,6 +1626,7 @@
       var tm = subTimes(c, rangeStart()), items = [];
       if(t > 0) items.push({color:c.color, w:tm[''], sid:null, label:c.name + ' · ' + genName(c)});
       subsOf(c).forEach(function(x){ items.push({color:subColor(c, x), w:t > 0 ? tm[x.id] : 1, sid:x.id, label:c.name + ' · ' + x.name}); });
+      if(t > 0 && tm[DEL] > 0) items.push({color:delColor(c), w:tm[DEL], sid:DEL, label:c.name + ' · deleted exercises', del:true});
       items = items.filter(function(it){ return it.w > 0; });
       var wsum = 0; items.forEach(function(it){ wsum += it.w; });
       if(!(wsum > 0)){ items = [{color:c.color, w:1, sid:null, label:c.name}]; wsum = 1; }
@@ -1614,12 +1644,30 @@
       ctxArc.setAttribute('transform', 'rotate(-90 100 100)');
       if(!(geo.len > 0)) ctxArc.style.display = 'none';
       svg.appendChild(ctxArc);
+      var gaugeF = null, tsumF = 0;
+      store.cats.forEach(function(q){ if(q.target > 0) tsumF += q.target; });
+      if(tsumF > 0){
+        gaugeF = mkG('fgGauge'); gaugeF.setAttribute('aria-hidden', 'true');
+        var CTg = 2 * Math.PI * CTX_R, scF = tsumF > 100 ? 100 / tsumF : 1, offF = 0;
+        store.cats.forEach(function(q){
+          if(!(q.target > 0)) return;
+          var len = q.target * scF / 100 * CTg, dash = Math.max(len - 1.6, 0.8), a = document.createElementNS(NS, 'circle');
+          a.setAttribute('cx', 100); a.setAttribute('cy', 100); a.setAttribute('r', CTX_R); a.setAttribute('class', 'ctxarc');
+          a.setAttribute('stroke', q.color); a.style.stroke = V(q.color);
+          a.setAttribute('stroke-dasharray', dash + ' ' + (CTg - dash)); a.setAttribute('stroke-dashoffset', -(offF + 0.8));
+          a.setAttribute('transform', 'rotate(-90 100 100)');
+          if(q.id !== c.id) a.setAttribute('opacity', '0.25');
+          gaugeF.appendChild(a); offF += len;
+        });
+        svg.appendChild(gaugeF);
+        ctxArc.style.display = 'none';
+      }
 
       fg = mkG('fgSlice');
       fg.style.transformOrigin = '100px 100px';
       svg.appendChild(fg);
       var els = items.map(function(it){
-        var w = ring(fg, it.color, 0, 1, 0, 'Practice ' + it.label, function(){ if(!editing && !chartBusy) openStrategy(c.id, it.sid); }, 'fgwedge' + (it.blank ? ' nodata' : ''));
+        var w = ring(fg, it.color, 0, 1, 0, it.del ? it.label : 'Practice ' + it.label, it.del ? null : function(){ if(!editing && !chartBusy) openStrategy(c.id, it.sid); }, 'fgwedge' + (it.blank ? ' nodata' : ''));
         w.setAttribute('data-k', it.sid || '');
         return w;
       });
@@ -1636,6 +1684,7 @@
         bg.style.opacity = String(1 - p);
         bg.style.pointerEvents = p > 0.5 ? 'none' : '';
         ctxArc.style.opacity = String(p);
+        if(gaugeF) gaugeF.style.opacity = String(p);
       };
       var run = function(from, to, done){
         var t0 = null, D = 420;
@@ -1913,7 +1962,7 @@
     if(!store.cats.length && !editing){
       var eb = document.createElement('button');
       eb.className = 'emptyadd';
-      eb.textContent = 'Add your first category';
+      eb.textContent = 'Add your first subject';
       eb.addEventListener('click', askNewCat);
       box.appendChild(eb);
     }
@@ -1941,9 +1990,15 @@
           '<span class="name"><b>' + (exc ? {day:'Today', week:'This week', month:'This month', year:'This year', all:'All time'}[store.range] : esc(c.name)) + '</b>' + (small.length ? '<small>' + small.join(' · ') + '</small>' : '') + '</span>' +
           '<span class="time">' + fmt(t) + (catGoalMs(c) > 0 ? '<i class="gm">/' + fmt(catGoalMs(c)) + '</i>' : '') + '</span>' +
           '<span class="pct">' + pct + '%' + (c.target > 0 ? '<i> / ' + Math.round(c.target) + '%</i>' : '') + '</span>' +
-          '<span class="chev' + (exc ? ' up' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
-        b.setAttribute('aria-label', exc ? 'Back to all categories' : 'Open ' + c.name);
-        b.addEventListener('click', function(){ if(exc) exitFocus(); else enterFocus(c.id); });
+          (exc ? '<span class="flip" role="button" tabindex="0" aria-label="Flip the order of the exercises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5"/><path d="M3.5 8.5 7 5l3.5 3.5"/><path d="M17 4v15"/><path d="M13.5 15.5 17 19l3.5-3.5"/></svg></span>'
+               : '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>');
+        b.setAttribute('aria-label', exc ? c.name + ' exercises' : 'Open ' + c.name);
+        // the open subject's header: only its flip button does anything (the back buttons leave)
+        b.addEventListener('click', function(e){
+          if(!exc){ enterFocus(c.id); return; }
+          if(!e.target.closest('.flip') || !subsOf(c).length) return;
+          c.subs.reverse(); c.flipped = !c.flipped; save(); renderHome();
+        });
         if(!exc && inlineIs(c.id, '')) catEditor(blk, c); else blk.appendChild(b);
         if(exc){
           // opened category: one card, General first, then each subsection as a tinted pill
@@ -1967,7 +2022,7 @@
           }
           var subEls = [];
           var gt = tm[''] || 0;
-          pill(c.color, esc(genName(c)), c.note, gt, t > 0 ? Math.round(gt / t * 100) : 0,
+          if(!(c.noGen && subs.length)) pill(c.color, esc(genName(c)), c.note, gt, t > 0 ? Math.round(gt / t * 100) : 0,
                tempoLineHtml(c), '', function(){ openStrategy(c.id); });
           subs.forEach(function(x){
             var st = tm[x.id] || 0;
@@ -1990,7 +2045,7 @@
     if(!exc && store.cats.length){
       var ac = document.createElement('button');
       ac.className = 'addsub addcat editbtn addbtn';
-      ac.textContent = '+'; ac.setAttribute('aria-label', 'Add a category');
+      ac.textContent = '+'; ac.setAttribute('aria-label', 'Add a subject');
       ac.addEventListener('click', askNewCat);
       box.appendChild(ac);
     }
@@ -2003,7 +2058,7 @@
   function closeInline(){ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); inlineEdit = null; renderHome(); }
   function targetField(c){
     var tgw = document.createElement('label'); tgw.className = 'tg';
-    tgw.innerHTML = '<input class="tgi" type="text" inputmode="numeric" maxlength="3" placeholder="–" aria-label="Target percent of practice for ' + esc(c.name) + '"><span>percent</span>';
+    tgw.innerHTML = '<input class="tgi" type="text" inputmode="numeric" maxlength="3" placeholder="–" aria-label="Percent of practice for ' + esc(c.name) + '"><span>percent</span>';
     var tgi = tgw.querySelector('.tgi');
     tgi.value = c.target > 0 ? c.target : '';
     tgi.addEventListener('input', function(){
@@ -2025,10 +2080,10 @@
   function catEditor(blk, c){
     var subs = subsOf(c);
     blk.appendChild(editHead(c.color, c, '', true, closeInline, false, 20));
-    blk.appendChild(efRow('Target percent of practice', targetField(c)));
+    blk.appendChild(efRow('Percent of practice', targetField(c)));
     var nt = document.createElement('div'); nt.className = 'enote'; nt.textContent = targetNote(c); blk.appendChild(nt);
     blk.appendChild(timeRow(c, '', 'Add or remove time'));
-    blk.appendChild(delRow('Delete category', function(){
+    blk.appendChild(delRow('Delete subject', function(){
       var all = catSince(c.id, 0);
       dialog({title:'Delete ' + c.name + '?', text:(all > 0 ? 'Its ' + fmt(all) + ' of practice time will be deleted too.' : '') + (subs.length ? ' Its exercises will be deleted as well.' : ''), ok:'Delete', danger:true, onOk:function(){
         store.cats = store.cats.filter(function(x){ return x.id !== c.id; });
@@ -2039,29 +2094,87 @@
     }));
   }
   // the first exercise (time not in any other exercise): rename it, set its goal BPM, adjust its time
+  // an exercise's BPM over time: the best counted BPM of each day (Close and Rough runs left out), so a
+  // plateau shows as a flat line; a dimmed dashed line runs from the latest day toward the goal BPM at the recent pace
+  function progressGraph(c, sid, color, goal){
+    var box = document.createElement('div'); box.className = 'pgraph';
+    var days = {}, DAYM = 864e5;
+    store.log.forEach(function(e){
+      if(e.c !== c.id || !(e.bpm > 0) || e.mode === 'timer' || e.mode === 'manual' || e.grade === 'mostly' || e.grade === 'rough') return;
+      if(sid ? e.s !== sid : !!e.s) return;
+      var d = new Date(e.t); d.setHours(0, 0, 0, 0); var k = d.getTime();
+      days[k] = Math.max(days[k] || 0, e.bpm);
+    });
+    var pts = Object.keys(days).map(Number).sort(function(a, b){ return a - b; }).map(function(k){ return {t:k, b:days[k]}; });
+    if(pts.length < 2){
+      box.innerHTML = '<div class="pgk">Progress</div><div class="pgnone">' + (pts.length ? 'One day so far at ' + pts[0].b + ' BPM. Practice on another day to start the line.' : 'Practice with the metronome to start the line.') + '</div>';
+      return box;
+    }
+    var last = pts[pts.length - 1], g = goal > 0 ? Math.round(goal) : 0, projT = null, note = '';
+    // recent pace: a straight-line fit over the last few days
+    var recent = pts.slice(-4), n = recent.length, mx = 0, my = 0; // the last four practice days decide whether it is still climbing
+    recent.forEach(function(q){ mx += q.t / DAYM; my += q.b; }); mx /= n; my /= n;
+    var sxy = 0, sxx = 0; recent.forEach(function(q){ var dx = q.t / DAYM - mx; sxy += dx * (q.b - my); sxx += dx * dx; });
+    var slope = sxx > 0 ? sxy / sxx : 0; // BPM per day
+    if(g){
+      if(last.b >= g) note = 'Goal ' + g + ' BPM reached';
+      else if(slope > 0.05){
+        projT = last.t + Math.min(365, (g - last.b) / slope) * DAYM;
+        note = 'Goal ' + g + ' BPM around ' + MON[new Date(projT).getMonth()] + ' ' + new Date(projT).getDate();
+      } else note = 'Goal ' + g + ' BPM · no climb lately';
+    } else note = slope > 0.05 ? 'Climbing' : 'Holding steady';
+    var W = 300, H = 128, L = 30, Rm = 8, T = 12, B = 22;
+    var t0 = pts[0].t, t1 = Math.max(last.t, projT || 0); if(t1 === t0) t1 = t0 + DAYM;
+    var lo = Math.min.apply(null, pts.map(function(q){ return q.b; })), hi = Math.max.apply(null, pts.map(function(q){ return q.b; }).concat(g ? [g] : []));
+    lo = Math.max(0, Math.floor((lo - 5) / 5) * 5); hi = Math.ceil((hi + 5) / 5) * 5;
+    function X(t){ return L + (t - t0) / (t1 - t0) * (W - L - Rm); }
+    function Y(b){ return T + (1 - (b - lo) / (hi - lo)) * (H - T - B); }
+    var col = V(color), h = '';
+    h += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - Rm) + '" y2="' + (H - B) + '" stroke="#3a414c" stroke-width="1"/>';
+    h += '<text x="' + (L - 6) + '" y="' + (Y(hi) + 3) + '" text-anchor="end" class="pgt">' + hi + '</text><text x="' + (L - 6) + '" y="' + (Y(lo) + 3) + '" text-anchor="end" class="pgt">' + lo + '</text>';
+    if(g){
+      h += '<line x1="' + L + '" y1="' + Y(g).toFixed(1) + '" x2="' + (W - Rm) + '" y2="' + Y(g).toFixed(1) + '" stroke="' + col + '" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 4"/>';
+      if(projT) h += '<line x1="' + X(last.t).toFixed(1) + '" y1="' + Y(last.b).toFixed(1) + '" x2="' + X(projT).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" stroke="' + col + '" stroke-opacity=".4" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>';
+    }
+    h += '<polyline points="' + pts.map(function(q){ return X(q.t).toFixed(1) + ',' + Y(q.b).toFixed(1); }).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function(q){ h += '<circle cx="' + X(q.t).toFixed(1) + '" cy="' + Y(q.b).toFixed(1) + '" r="2.6" fill="' + col + '"/>'; });
+    function dl(t){ var d = new Date(t); return MON[d.getMonth()] + ' ' + d.getDate(); }
+    h += '<text x="' + L + '" y="' + (H - 6) + '" class="pgt">' + dl(t0) + '</text><text x="' + (W - Rm) + '" y="' + (H - 6) + '" text-anchor="end" class="pgt">' + dl(t1) + '</text>';
+    box.innerHTML = '<div class="pgk"><span>Progress</span><span>' + esc(note) + '</span></div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BPM over time">' + h + '</svg>';
+    return box;
+  }
   function genEditor(blk, c){
     var px = {get name(){ return genName(c); }, set name(v){ if(v && v !== 'Exercise 1') c.gen = v; else delete c.gen; }};
     blk.appendChild(editHead(c.color, px, '', true, closeInline, true, SUB_NAME_MAX));
+    blk.appendChild(progressGraph(c, '', c.color, c.goalBpm));
     blk.appendChild(efRow('Goal BPM', bpmField(c), true));
     blk.appendChild(timeRow(c, '', 'Add or remove time'));
+    if(subsOf(c).length) blk.appendChild(delRow('Delete exercise', function(){
+      var all = subSince(c, '');
+      dialog({title:'Delete ' + genName(c) + '?', text:all > 0 ? 'Its ' + fmt(all) + ' of practice stays in ' + c.name + ', unnamed.' : '', ok:'Delete', danger:true, onOk:function(){
+        store.log.forEach(function(e){ if(e.c === c.id && !e.s) e.s = DEL; });
+        c.noGen = true; delete c.gen; inlineEdit = null; save(); renderHome();
+      }});
+    }, true));
   }
   function subEditor(blk, c, x){
     if(!x){ inlineEdit = null; return; }
     blk.appendChild(editHead(subColor(c, x), x, '', true, closeInline, true, SUB_NAME_MAX));
+    blk.appendChild(progressGraph(c, x.id, subColor(c, x), x.goalBpm));
     blk.appendChild(efRow('Goal BPM', bpmField(x), true));
     blk.appendChild(timeRow(c, x.id, 'Add or remove time'));
     blk.appendChild(delRow('Delete exercise', function(){
       var all = 0; store.log.forEach(function(e){ if(e.c === c.id && e.s === x.id) all += e.ms; });
-      dialog({title:'Delete ' + x.name + '?', text:all > 0 ? 'Its ' + fmt(all) + ' of practice time stays in ' + c.name + ' under ' + genName(c) + '.' : '', ok:'Delete', danger:true, onOk:function(){
-        store.log.forEach(function(e){ if(e.c === c.id && e.s === x.id) delete e.s; });
+      dialog({title:'Delete ' + x.name + '?', text:all > 0 ? 'Its ' + fmt(all) + ' of practice stays in ' + c.name + ', unnamed.' : '', ok:'Delete', danger:true, onOk:function(){
+        store.log.forEach(function(e){ if(e.c === c.id && e.s === x.id) e.s = DEL; });
         c.subs = c.subs.filter(function(y){ return y.id !== x.id; });
-        if(!c.subs.length) delete c.subs;
+        if(!c.subs.length){ delete c.subs; delete c.noGen; }
         inlineEdit = null; save(); renderHome();
       }});
     }, true));
   }
   function askNewCat(){
-    dialog({title:'New category', accent:'#d5dae2', input:{value:'', mode:'text', max:20}, ok:'Add', onOk:function(v){
+    dialog({title:'New subject', accent:'#d5dae2', input:{value:'', mode:'text', max:20}, ok:'Add', onOk:function(v){
       var name = String(v).trim().slice(0, 20); if(name) addCatNamed(name);
     }});
   }
@@ -2117,7 +2230,7 @@
   $('home').addEventListener('contextmenu', function(e){ if(mHold) e.preventDefault(); });
 
   /* ---------- merge: drop one row onto another; times, BPM history and recordings join the target ---------- */
-  var KEEP_OWN = {id:1, name:1, color:1, ci:1, subs:1, target:1};
+  var KEEP_OWN = {id:1, name:1, color:1, ci:1, subs:1, target:1, noGen:1, gen:1, flipped:1};
   // settings the target lacks (goal BPM, level, note, mode…) are taken from the row merged into it
   function fillFrom(dst, src){ for(var k in src){ if(!KEEP_OWN[k] && dst[k] === undefined) dst[k] = src[k]; } }
   // move recordings to their new key; where two Day one takes meet, the earlier stays Day one
@@ -2286,8 +2399,7 @@
   $('home').addEventListener('click', function(e){
     if(!expandedCat() || chartBusy) return;
     if(!e.target.isConnected) return; // the tap re-drew what was tapped (e.g. opening a slice)
-    if(e.target.closest('.fgwedge, button, .catblk, input, .menu, .rseg, .addrow')) return;
-    exitFocus();
+    return; // the back buttons close the subject
   });
   // ⋯ menu
   function closeMenu(){ $('menu').classList.remove('show'); $('pmenu').classList.remove('show'); }
@@ -2507,7 +2619,7 @@
     }
     applyMode();
     renderBeats(); renderBpm(); renderBeatsVal(); renderSub(); renderChips(); renderCin(); renderStratLine(); renderTempoLine(); setRunUI();
-    $('vol').value = store.vol; paintRange($('vol'));
+    $('vol').value = store.vol; paintRange($('vol')); renderHap();
     lastClockText = '';
     window.scrollTo(0, 0);
     requestAnimationFrame(frame);
@@ -2531,11 +2643,16 @@
   }
   // the first time the app opens each day (never on the very first launch, never during setup or a tour)
   function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  // every reopen after 15 minutes or more away (not the very first launch, not during setup, a tour or practice)
+  var AWAY_MS = 15 * 60000;
+  function markSeen(){ store.lastSeen = Date.now(); save(); }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) markSeen(); });
+  window.addEventListener('pagehide', markSeen);
   function maybeWelcome(){
-    if(!store.setupDone || !store.tour.home) { store.lastDay = todayKey(); save(); return; }
-    if(store.lastDay === todayKey()) return;
-    if(tourOn || inPractice || inStrategy || $('modal').classList.contains('show') || $('cele').classList.contains('show') || $('setup').classList.contains('show')) return;
-    store.lastDay = todayKey(); save();
+    if(!store.setupDone || !store.tour.home) return;
+    if(!(store.lastSeen > 0) || Date.now() - store.lastSeen < AWAY_MS) return;
+    if(tourOn || inPractice || inStrategy || $('modal').classList.contains('show') || $('cele').classList.contains('show') || $('setup').classList.contains('show') || $('sharePg').classList.contains('show')) return;
+    markSeen();
     var st = calcStreak(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
     var tip = nextTip(st.n <= 7 ? function(t){ return t[1] === 'Atomic Habits'; } : null), c = $('cele');
     c.style.setProperty('--cc', '#d5dae2'); c.classList.remove('tiponly');
@@ -2572,7 +2689,7 @@
   // tempo history line
   function askGoal(){
     if(!cur) return;
-    dialog({title:'Goal BPM · ' + (curSub ? curSub.name : cur.name), text:'Target BPM (30–300). Leave empty to clear.', input:{value:tgt().goalBpm > 0 ? String(tgt().goalBpm) : '', mode:'numeric'}, ok:'Save', onOk:function(v){
+    dialog({title:'Goal BPM · ' + (curSub ? curSub.name : cur.name), text:'Goal BPM (30–300). Leave empty to clear.', input:{value:tgt().goalBpm > 0 ? String(tgt().goalBpm) : '', mode:'numeric'}, ok:'Save', onOk:function(v){
       var n = Math.round(parseFloat(v));
       if(n >= 30 && n <= 300) tgt().goalBpm = n; else if(String(v).trim() === '') delete tgt().goalBpm; else return;
       save(); renderTempoLine();
@@ -2907,7 +3024,7 @@
   }
   function stopPlay(){ if(player){ try{ player.pause(); }catch(e){} player = null; } if(playBtn){ playBtn.textContent = playBtn._label; playBtn = null; } }
   // phone mics record a guitar quietly: measure the take once and lift it to a steady listening level
-  var PLAY_LEVEL = 0.5; // playback at half the level earlier builds used
+  var PLAY_LEVEL = 0.575; // playback: half the level of builds before 17.0, plus 15%
   function recGain(buf){
     var peak = 0, sum = 0, n = 0;
     for(var ch = 0; ch < buf.numberOfChannels; ch++){
@@ -3213,16 +3330,40 @@
   }
   // iPhone can leave the audio engine paused after the mic, a call or the background; resume it, or build a new one
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  async function ensureCtx(){
+  // an engine can also look fine and stay silent: after the audio mode changes (record and play / play only),
+  // or after the app comes back from the lock screen or another app; those get a fresh engine too
+  function sessType(){ try{ return navigator.audioSession ? navigator.audioSession.type : ''; }catch(e){ return ''; } }
+  var ctxStale = false;
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && !running) ctxStale = true; });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) ctxStale = true; });
+  async function ctxAlive(c){
+    // the engine's clock must move; a stuck one keeps reporting "running" with its clock frozen
+    var t0 = c.currentTime; await wait(90); return c.currentTime > t0;
+  }
+  // the part that must run inside the tap itself (iPhone only lets sound start from a tap)
+  function ctxSync(){
     try{
-      if(ctx && ctx.state !== 'running'){ try{ await Promise.race([ctx.resume(), wait(400)]); }catch(e){} }
-      if(ctx && ctx.state !== 'running'){ try{ ctx.close(); }catch(e){} ctx = null; }
+      if(ctx && (ctxStale || ctx._type !== sessType() || ctx.state === 'closed' || ctx.state === 'interrupted')){ try{ ctx.close(); }catch(e){} ctx = null; }
+      ctxStale = false;
       if(!ctx){
         ctx = new (window.AudioContext || window.webkitAudioContext)();
+        ctx._type = sessType();
         bus.n = null; noiseBuf = null;
-        try{ await Promise.race([ctx.resume(), wait(400)]); }catch(e){}
+        // a call or Siri can pause it mid-run: try to pick it straight back up
+        ctx.onstatechange = function(){ var c = this; if(running && c === ctx && c.state !== 'running' && c.state !== 'closed'){ try{ c.resume(); }catch(e){} } };
       }
+      try{ ctx.resume(); }catch(e){}
       try{ var sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource(); ss.buffer = sb; ss.connect(ctx.destination); ss.start(0); }catch(e){}
+    }catch(e){ ctx = null; }
+  }
+  async function ensureCtx(){
+    ctxSync(); if(!ctx) return null;
+    try{
+      if(ctx.state !== 'running'){ try{ await Promise.race([ctx.resume(), wait(400)]); }catch(e){} }
+      if(ctx.state !== 'running' || !(await ctxAlive(ctx))){
+        try{ ctx.close(); }catch(e){} ctx = null; ctxSync();
+        if(ctx){ try{ await Promise.race([ctx.resume(), wait(400)]); }catch(e){} }
+      }
     }catch(e){}
     return ctx;
   }
@@ -3405,7 +3546,7 @@
   });
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && !inPractice) spinLogo(); });
-  var TIPS = [["Slow down until it's perfect. Clean reps at a slow tempo build skill faster than sloppy reps at speed.", "The Talent Code"], ["Practice at the edge: just past what you can do. The small struggle is where the learning happens.", "The Talent Code"], ["Break a hard passage into small chunks. Master each piece, then link them together.", "The Talent Code"], ["Mistakes are information. Notice exactly where it broke, fix that spot, then play it again.", "The Talent Code"], ["Watch a player you admire, then copy one small thing. Imitation is how skills spread.", "The Talent Code"], ["Take in the whole piece first. Listen to it all the way through before you chop it up.", "The Talent Code"], ["Reach, miss, adjust, reach again. That loop is what deep practice looks like.", "The Talent Code"], ["Feeling clumsy at the edge is a good sign. It means you're building something new.", "The Talent Code"], ["Get one bar right, then two, then four. Grow the passage outward from what's clean.", "The Talent Code"], ["Repetition still matters. Skills get faster and more automatic the more clean reps you stack.", "The Talent Code"], ["Practice the transition, not just the parts. The jump between two chords is its own skill.", "The Talent Code"], ["Make it obvious: leave your guitar on a stand, not in its case.", "Atomic Habits"], ["Make it easy: on a busy day, play for just two minutes. Showing up is the habit.", "Atomic Habits"], ["Never miss twice. One skipped day is life; two starts a new habit.", "Atomic Habits"], ["Stack it: practice right after something you already do every day, like your morning coffee.", "Atomic Habits"], ["Set a time and place: \"I'll practice at 7pm in the living room\" beats \"I'll practice later.\"", "Atomic Habits"], ["Reduce friction. Keep picks, capo and tuner next to the guitar so starting takes seconds.", "Atomic Habits"], ["Make distractions harder: put your phone on Do Not Disturb before you start.", "Atomic Habits"], ["Pair practice with something you enjoy: your favorite tea, a good chair, the window light.", "Atomic Habits"], ["Join a culture where practice is normal. Friends who play make practicing feel natural.", "Atomic Habits"], ["Don't break the chain. A visible streak makes you want to keep it going.", "Atomic Habits"], ["Have one clear goal per session: one passage, one tempo, one problem to solve.", "Deliberate practice"], ["Short, focused sessions beat long, distracted ones. Ten sharp minutes counts.", "Deliberate practice"], ["Right after your warm-up, tackle the hardest part while you're freshest.", "Deliberate practice"], ["Know what good sounds like. Build a clear picture of the target before you chase it.", "Deliberate practice"], ["Find your weakest spot and spend most of your time there.", "Deliberate practice"], ["Plan before you play: what will you work on, and how will you know it's better?", "Deliberate practice"], ["Rest when your focus fades. Tired, sloppy reps teach your hands the wrong thing.", "Deliberate practice"], ["Change the task when you stall. Try a new rhythm, a new tempo, or a new fingering.", "Deliberate practice"], ["Write down what worked. A one-line note today saves you ten minutes tomorrow.", "Deliberate practice"], ["Practice like you'll perform. Run it once a session as if someone is listening.", "Deliberate practice"], ["Effort without attention is just playing. Stay curious about what's happening in your hands.", "Deliberate practice"], ["Measure progress in weeks, not days. Day-to-day changes are too small to notice.", "Deliberate practice"], ["Sleep locks in practice. A passage that fought you tonight is often easier tomorrow.", "Learning science"], ["Spread it out. Three short sessions in a week beat one long one.", "Learning science"], ["Mix it up. Switching between two or three skills feels harder but often sticks better.", "Learning science"], ["Vary the practice: same lick, different tempos, positions and dynamics. Variety makes it robust.", "Learning science"], ["Take short breaks. A few minutes away can help your brain lock in what you just did.", "Learning science"], ["Mental practice helps. Picture your fingers playing the passage when you're away from the guitar.", "Learning science"], ["Focus on the sound, not your fingers. An outward focus often makes movement smoother.", "Learning science"], ["Come back to old material. A quick review keeps skills from fading.", "Learning science"], ["Practice feels worse but sticks better when it's varied. Don't judge a session by how smooth it felt.", "Learning science"], ["Stop while it's still clean. Ending on a good rep is what your hands will remember.", "Learning science"], ["Get enough rest between hard sessions. Recovery is part of practice.", "Learning science"], ["Relax. Check your shoulders, jaw and fretting thumb. Tension is the speed limit.", "Guitar technique"], ["Use the lightest touch that still sounds clean. Less pressure means faster, easier hands.", "Guitar technique"], ["Keep fingers close to the strings. Small movements are fast movements.", "Guitar technique"], ["Fret just behind the fret wire, not on top or in the middle. Less effort, cleaner note.", "Guitar technique"], ["Mute what you're not playing. Clean playing is as much about silence as sound.", "Guitar technique"], ["Watch your picking hand. Most speed problems are sync problems between the two hands.", "Guitar technique"], ["Keep your pick strokes small. A big swing wastes time and accuracy.", "Guitar technique"], ["Tune before every session. Practicing out of tune trains your ear wrong.", "Guitar technique"], ["Check your posture. Sit tall, guitar close, neck slightly up.", "Guitar technique"], ["Keep your fretting thumb relaxed behind the neck. A death grip slows everything down.", "Guitar technique"], ["Play chord changes slowly with your eyes closed. Feel the shapes instead of looking.", "Guitar technique"], ["Move all fingers of a chord together. Land them at once, not one at a time.", "Guitar technique"], ["Leave a finger down when chords share a note. Pivot fingers make changes easier.", "Guitar technique"], ["Practice with a clean tone first. Distortion hides mistakes.", "Guitar technique"], ["Count out loud. If you can't count it, you don't know the rhythm yet.", "Guitar technique"], ["Tap your foot. Your body keeping time frees your hands to play.", "Guitar technique"], ["Play quietly sometimes. Soft playing reveals uneven notes that loud playing hides.", "Guitar technique"], ["Strum from the wrist and keep your arm moving even on the beats you skip.", "Guitar technique"], ["Learn the notes you're playing. Knowing the fretboard turns shapes into music.", "Guitar technique"], ["Practice scales with a purpose: as melodies, in sequences, or over a backing track.", "Guitar technique"], ["Short nails on your fretting hand help notes ring clean.", "Guitar technique"], ["Pain is a stop sign, not a challenge. Rest and check your technique.", "Guitar technique"], ["Change strings when they go dull. Fresh strings are easier to play in tune.", "Guitar technique"], ["Learn songs, not just exercises. Music is the point of all the technique.", "Guitar technique"], ["Can't play it slow? You can't play it fast. Speed is accuracy, repeated.", "Rhythm"], ["Try the click on 2 and 4. It makes you feel the groove instead of chasing beats.", "Rhythm"], ["Half-time practice: set the click to half your tempo and fill the space yourself.", "Rhythm"], ["Play right on the click until it disappears. When you can't hear it, you're locked in.", "Rhythm"], ["Speed bursts: play a short fragment fast, then rest. Short bursts build speed without tension.", "Rhythm"], ["Practice rhythms on one muted string first. Get the timing right before adding notes.", "Rhythm"], ["Subdivide in your head. Feeling the eighth notes keeps quarter notes even.", "Rhythm"], ["Record with the click, then listen without it. Is your time still steady?", "Rhythm"], ["Play the same phrase at three tempos: slow, medium and just over your edge.", "Rhythm"], ["Grade honestly. Your Clean BPM is only as true as your Clean grades.", "TOAN"], ["Silent mode tests your inner clock. If you drift when the click drops out, slow down.", "TOAN"], ["Record yourself. You hear things while listening back that you miss while playing.", "TOAN"], ["Star a take you're proud of. Months from now, it shows how far you've come.", "TOAN"], ["Listen to Day one now and then. Progress is easy to forget until you hear it.", "TOAN"], ["A Rough grade isn't failure. It just tells Guided mode where your edge is today.", "TOAN"], ["Find your BPM again after a break. Your edge moves, and that's normal.", "TOAN"], ["Set a goal BPM for each piece. A target makes every small step count.", "TOAN"], ["Use subcategories to split a song into sections. Practice the hard part on its own.", "TOAN"], ["Check the practice ring now and then. Are you practicing what you need, or just what's fun?", "TOAN"], ["Set a practice goal you can hit on a bad week. Consistency beats intensity.", "TOAN"], ["Timer only is for playing along: songs, lessons, or just exploring ideas.", "TOAN"], ["Close is a fine grade. Holding the BPM while it settles is part of the process.", "TOAN"], ["Warm up slowly. Easy chromatic runs or open chords get your hands ready before the hard stuff.", "Guitar technique"], ["Practice the way you'll play: standing if you'll stand, with a strap, at real volume.", "Learning science"], ["Play it once without stopping, mistakes and all. Real playing means keeping going.", "Guitar technique"], ["Hear it before you play it. Hum or imagine the phrase first, then let your hands follow.", "Guitar technique"], ["Compare yourself to last month, not to other players.", "Mindset"], ["Have fun at the end. Five minutes of just playing reminds you why you practice.", "Mindset"], ["Learn by ear sometimes. Working out a melody trains your ear and your hands together.", "Guitar technique"], ["Play with others when you can. Nothing tests your timing like a real band.", "Guitar technique"]];
+  var TIPS = [["Slow down until it's perfect. Clean reps at a slow tempo build skill faster than sloppy reps at speed.", "The Talent Code"], ["Practice at the edge: just past what you can do. The small struggle is where the learning happens.", "The Talent Code"], ["Break a hard passage into small chunks. Master each piece, then link them together.", "The Talent Code"], ["Mistakes are information. Notice exactly where it broke, fix that spot, then play it again.", "The Talent Code"], ["Watch a player you admire, then copy one small thing. Imitation is how skills spread.", "The Talent Code"], ["Take in the whole piece first. Listen to it all the way through before you chop it up.", "The Talent Code"], ["Reach, miss, adjust, reach again. That loop is what deep practice looks like.", "The Talent Code"], ["Feeling clumsy at the edge is a good sign. It means you're building something new.", "The Talent Code"], ["Get one bar right, then two, then four. Grow the passage outward from what's clean.", "The Talent Code"], ["Repetition still matters. Skills get faster and more automatic the more clean reps you stack.", "The Talent Code"], ["Practice the transition, not just the parts. The jump between two chords is its own skill.", "The Talent Code"], ["Make it obvious: leave your guitar on a stand, not in its case.", "Atomic Habits"], ["Make it easy: on a busy day, play for just two minutes. Showing up is the habit.", "Atomic Habits"], ["Never miss twice. One skipped day is life; two starts a new habit.", "Atomic Habits"], ["Stack it: practice right after something you already do every day, like your morning coffee.", "Atomic Habits"], ["Set a time and place: \"I'll practice at 7pm in the living room\" beats \"I'll practice later.\"", "Atomic Habits"], ["Reduce friction. Keep picks, capo and tuner next to the guitar so starting takes seconds.", "Atomic Habits"], ["Make distractions harder: put your phone on Do Not Disturb before you start.", "Atomic Habits"], ["Pair practice with something you enjoy: your favorite tea, a good chair, the window light.", "Atomic Habits"], ["Join a culture where practice is normal. Friends who play make practicing feel natural.", "Atomic Habits"], ["Don't break the chain. A visible streak makes you want to keep it going.", "Atomic Habits"], ["Have one clear goal per session: one passage, one tempo, one problem to solve.", "Deliberate practice"], ["Short, focused sessions beat long, distracted ones. Ten sharp minutes counts.", "Deliberate practice"], ["Right after your warm-up, tackle the hardest part while you're freshest.", "Deliberate practice"], ["Know what good sounds like. Build a clear picture of the target before you chase it.", "Deliberate practice"], ["Find your weakest spot and spend most of your time there.", "Deliberate practice"], ["Plan before you play: what will you work on, and how will you know it's better?", "Deliberate practice"], ["Rest when your focus fades. Tired, sloppy reps teach your hands the wrong thing.", "Deliberate practice"], ["Change the task when you stall. Try a new rhythm, a new tempo, or a new fingering.", "Deliberate practice"], ["Write down what worked. A one-line note today saves you ten minutes tomorrow.", "Deliberate practice"], ["Practice like you'll perform. Run it once a session as if someone is listening.", "Deliberate practice"], ["Effort without attention is just playing. Stay curious about what's happening in your hands.", "Deliberate practice"], ["Measure progress in weeks, not days. Day-to-day changes are too small to notice.", "Deliberate practice"], ["Sleep locks in practice. A passage that fought you tonight is often easier tomorrow.", "Learning science"], ["Spread it out. Three short sessions in a week beat one long one.", "Learning science"], ["Mix it up. Switching between two or three skills feels harder but often sticks better.", "Learning science"], ["Vary the practice: same lick, different tempos, positions and dynamics. Variety makes it robust.", "Learning science"], ["Take short breaks. A few minutes away can help your brain lock in what you just did.", "Learning science"], ["Mental practice helps. Picture your fingers playing the passage when you're away from the guitar.", "Learning science"], ["Focus on the sound, not your fingers. An outward focus often makes movement smoother.", "Learning science"], ["Come back to old material. A quick review keeps skills from fading.", "Learning science"], ["Practice feels worse but sticks better when it's varied. Don't judge a session by how smooth it felt.", "Learning science"], ["Stop while it's still clean. Ending on a good rep is what your hands will remember.", "Learning science"], ["Get enough rest between hard sessions. Recovery is part of practice.", "Learning science"], ["Relax. Check your shoulders, jaw and fretting thumb. Tension is the speed limit.", "Guitar technique"], ["Use the lightest touch that still sounds clean. Less pressure means faster, easier hands.", "Guitar technique"], ["Keep fingers close to the strings. Small movements are fast movements.", "Guitar technique"], ["Fret just behind the fret wire, not on top or in the middle. Less effort, cleaner note.", "Guitar technique"], ["Mute what you're not playing. Clean playing is as much about silence as sound.", "Guitar technique"], ["Watch your picking hand. Most speed problems are sync problems between the two hands.", "Guitar technique"], ["Keep your pick strokes small. A big swing wastes time and accuracy.", "Guitar technique"], ["Tune before every session. Practicing out of tune trains your ear wrong.", "Guitar technique"], ["Check your posture. Sit tall, guitar close, neck slightly up.", "Guitar technique"], ["Keep your fretting thumb relaxed behind the neck. A death grip slows everything down.", "Guitar technique"], ["Play chord changes slowly with your eyes closed. Feel the shapes instead of looking.", "Guitar technique"], ["Move all fingers of a chord together. Land them at once, not one at a time.", "Guitar technique"], ["Leave a finger down when chords share a note. Pivot fingers make changes easier.", "Guitar technique"], ["Practice with a clean tone first. Distortion hides mistakes.", "Guitar technique"], ["Count out loud. If you can't count it, you don't know the rhythm yet.", "Guitar technique"], ["Tap your foot. Your body keeping time frees your hands to play.", "Guitar technique"], ["Play quietly sometimes. Soft playing reveals uneven notes that loud playing hides.", "Guitar technique"], ["Strum from the wrist and keep your arm moving even on the beats you skip.", "Guitar technique"], ["Learn the notes you're playing. Knowing the fretboard turns shapes into music.", "Guitar technique"], ["Practice scales with a purpose: as melodies, in sequences, or over a backing track.", "Guitar technique"], ["Short nails on your fretting hand help notes ring clean.", "Guitar technique"], ["Pain is a stop sign, not a challenge. Rest and check your technique.", "Guitar technique"], ["Change strings when they go dull. Fresh strings are easier to play in tune.", "Guitar technique"], ["Learn songs, not just exercises. Music is the point of all the technique.", "Guitar technique"], ["Can't play it slow? You can't play it fast. Speed is accuracy, repeated.", "Rhythm"], ["Try the click on 2 and 4. It makes you feel the groove instead of chasing beats.", "Rhythm"], ["Half-time practice: set the click to half your tempo and fill the space yourself.", "Rhythm"], ["Play right on the click until it disappears. When you can't hear it, you're locked in.", "Rhythm"], ["Speed bursts: play a short fragment fast, then rest. Short bursts build speed without tension.", "Rhythm"], ["Practice rhythms on one muted string first. Get the timing right before adding notes.", "Rhythm"], ["Subdivide in your head. Feeling the eighth notes keeps quarter notes even.", "Rhythm"], ["Record with the click, then listen without it. Is your time still steady?", "Rhythm"], ["Play the same phrase at three tempos: slow, medium and just over your edge.", "Rhythm"], ["Grade honestly. Your Clean BPM is only as true as your Clean grades.", "TOAN"], ["Silent mode tests your inner clock. If you drift when the click drops out, slow down.", "TOAN"], ["Record yourself. You hear things while listening back that you miss while playing.", "TOAN"], ["Star a take you're proud of. Months from now, it shows how far you've come.", "TOAN"], ["Listen to Day one now and then. Progress is easy to forget until you hear it.", "TOAN"], ["A Rough grade isn't failure. It just tells Guided mode where your edge is today.", "TOAN"], ["Find your BPM again after a break. Your edge moves, and that's normal.", "TOAN"], ["Set a goal BPM for each piece. A target makes every small step count.", "TOAN"], ["Use exercises to split a song into sections. Practice the hard part on its own.", "TOAN"], ["Check the practice gauge now and then. Are you practicing what you need, or just what's fun?", "TOAN"], ["Set a practice goal you can hit on a bad week. Consistency beats intensity.", "TOAN"], ["Timer only is for playing along: songs, lessons, or just exploring ideas.", "TOAN"], ["Close is a fine grade. Holding the BPM while it settles is part of the process.", "TOAN"], ["Warm up slowly. Easy chromatic runs or open chords get your hands ready before the hard stuff.", "Guitar technique"], ["Practice the way you'll play: standing if you'll stand, with a strap, at real volume.", "Learning science"], ["Play it once without stopping, mistakes and all. Real playing means keeping going.", "Guitar technique"], ["Hear it before you play it. Hum or imagine the phrase first, then let your hands follow.", "Guitar technique"], ["Compare yourself to last month, not to other players.", "Mindset"], ["Have fun at the end. Five minutes of just playing reminds you why you practice.", "Mindset"], ["Learn by ear sometimes. Working out a melody trains your ear and your hands together.", "Guitar technique"], ["Play with others when you can. Nothing tests your timing like a real band.", "Guitar technique"]];
   // share the free space evenly between sections (worked out with the dropdowns closed, kept while one is open)
   // the metronome screen always fills evenly: spare room first grows the timer, the BPM (always the same size
   // as the timer, and never wider than its box) and the beat dots; what is left becomes one even gap top to bottom
@@ -3455,10 +3596,29 @@
     if(Math.abs(g - curB2) > 0.5) pr.style.setProperty('--bgap', g + 'px');
   }
   function setBotH(){ var b = $('pbot'); if(b && b.offsetHeight) $('practice').style.setProperty('--botH', b.offsetHeight + 'px'); spreadPanel(); }
-  try{ new ResizeObserver(setBotH).observe($('pbot')); }catch(e){}
+  // re-space on the next frame, and only when the bottom controls really changed height, so re-spacing can't loop
+  var botObsH = 0, botObsWait = false;
+  try{ new ResizeObserver(function(){
+    if(botObsWait) return; botObsWait = true;
+    requestAnimationFrame(function(){
+      botObsWait = false;
+      var h = $('pbot').offsetHeight; if(Math.abs(h - botObsH) < 1) return;
+      botObsH = h; setBotH();
+    });
+  }).observe($('pbot')); }catch(e){}
   window.addEventListener('resize', function(){ if(!inPractice) fitTitle(); else { fitCat(); setBotH(); } });
 
   /* ---------- Visual loop ---------- */
+  // vibrate on each beat: the standard vibration where the phone allows it (Android);
+  // on iPhone, toggling a hidden switch gives a light haptic tap (iOS 18 and later)
+  function buzz(strong){
+    try{
+      if(navigator.vibrate){ navigator.vibrate(strong ? 35 : 18); return; }
+      var lb = $('hapTick'); if(lb) lb.click();
+    }catch(e){}
+  }
+  function renderHap(){ var b = $('hapBtn'); b.classList.toggle('on', !!store.haptic); b.setAttribute('aria-checked', store.haptic ? 'true' : 'false'); }
+  $('hapBtn').addEventListener('click', function(){ store.haptic = !store.haptic; save(); renderHap(); if(store.haptic) buzz(true); });
   function clearDots(){
     Array.prototype.forEach.call($('beats').children, function(d){ d.classList.remove('on', 'cnt'); });
   }
@@ -3476,6 +3636,7 @@
         $('beats').classList.toggle('silent', !!last.silent);
         var dot = last.silent ? null : $('beats').children[last.beat];
         if(dot){ dot.classList.add('on'); dot.classList.toggle('cnt', !!last.count); }
+        if(dot && store.haptic) buzz(last.beat === 0 || last.count);
       }
     }
     var text, lbl, pct = 0;
@@ -3509,8 +3670,8 @@
   };
   function ico(k){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>'; }
   var STRATS = [
-    {k:'guided',   n:'Guided',     f:'You grade each run, the BPM follows',
-     x:'You rate each run: Clean, Close or Rough. Clean raises the BPM, Close holds it, Rough lowers it. Learn the exercise first, then find your BPM.'},
+    {k:'guided',   n:'Guided',     f:'You rate each run Clean, Close or Rough, and the BPM rises, holds or drops to match',
+     x:'After each run you rate it: Clean means every note right and in time, Close means a slip or two, Rough means you stopped or lost the beat. Clean raises the BPM a little, Close keeps it, Rough lowers it, so you always practice at your edge. Each run is recorded so you can listen back. Learn the exercise first, then use Find your BPM to set where you start.'},
     {k:'metro',    n:'Metronome',  f:'Just the click',
      x:'Just the click. Set the BPM and play. Your time is logged to this exercise.'},
     {k:'silent',   n:'Silent',     f:'The click drops out, you keep time',
@@ -3630,8 +3791,24 @@
   }
   /* ---------- bar graph: the selected period, split into days / hours / months, stacked by category ---------- */
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  // the period shown: 0 is the current one, -1 the one before, and so on
+  var barsOff = 0;
+  function periodStart(r, off){
+    var d = new Date(rangeStart(r)); if(!off) return d;
+    if(r === 'day') d.setDate(d.getDate() + off);
+    else if(r === 'week') d.setDate(d.getDate() + 7 * off);
+    else if(r === 'month') d.setMonth(d.getMonth() + off);
+    else if(r === 'year') d.setFullYear(d.getFullYear() + off);
+    return d;
+  }
+  function periodName(r, d){
+    if(r === 'day') return WD[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate();
+    if(r === 'week') return 'Week of ' + MON[d.getMonth()] + ' ' + d.getDate();
+    if(r === 'month') return ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()] + ' ' + d.getFullYear();
+    return String(d.getFullYear());
+  }
   function barBuckets(){
-    var r = store.range, out = [], now = new Date(), d0 = new Date(rangeStart(r));
+    var r = store.range, out = [], now = new Date(), d0 = periodStart(r, r === 'all' ? 0 : barsOff);
     function push(a, b, lab, tick, full){ out.push({a:a.getTime(), b:b.getTime(), lab:lab, tick:tick, full:full}); }
     if(r === 'day'){
       for(var h = 0; h < 24; h++){ var a = new Date(d0); a.setHours(h); var b = new Date(d0); b.setHours(h + 1);
@@ -3665,7 +3842,13 @@
     var data = B.map(function(x){ var m = {}, tot = 0; store.log.forEach(function(e){ if(e.t > 0 && e.t >= x.a && e.t < x.b && catById(e.c)){ m[e.c] = (m[e.c] || 0) + e.ms; tot += e.ms; } }); return {m:m, tot:tot}; });
     var total = 0, maxV = 0; data.forEach(function(d){ total += d.tot; if(d.tot > maxV) maxV = d.tot; });
     var elapsed = B.filter(function(x){ return x.a <= nowT; }).length || 1, avg = total / elapsed;
-    $('barsK').textContent = {day:'Today', week:'This week', month:'This month', year:'This year', all:'All time'}[store.range] + ' · ' + bk.by;
+    var rr = store.range, paged = rr !== 'all';
+    $('barsK').textContent = (barsOff && paged ? periodName(rr, periodStart(rr, barsOff)) : {day:'Today', week:'This week', month:'This month', year:'This year', all:'All time'}[rr]) + ' · ' + bk.by;
+    // earlier periods go back as far as the first practice; later ones stop at the current one
+    var firstT = null; store.log.forEach(function(e){ if(e.t > 0 && (firstT === null || e.t < firstT)) firstT = e.t; });
+    $('barsPrev').style.visibility = paged ? '' : 'hidden'; $('barsNext').style.visibility = paged ? '' : 'hidden';
+    $('barsPrev').disabled = firstT === null || periodStart(rr, barsOff).getTime() <= firstT;
+    $('barsNext').disabled = barsOff >= 0;
     $('barsT').textContent = fmt(total);
     $('barsS').textContent = total > 0 ? 'Average ' + fmt(avg) + ' / ' + bk.per : 'No practice in this period';
     // chart geometry (viewBox units = CSS px at the box's width)
@@ -3719,7 +3902,9 @@
       return '<span style="--dc:' + c.color + '"><i></i>' + esc(c.name) + ' ' + esc(fmt(tot[c.id])) + '</span>'; }).join('');
     $('bars').classList.add('show');
   }
-  $('avgW').addEventListener('click', function(){ if(!editing && !expandedCat()) openBars(); });
+  $('avgW').addEventListener('click', function(){ if(!editing && !expandedCat()){ barsOff = 0; openBars(); } });
+  $('barsPrev').addEventListener('click', function(e){ e.stopPropagation(); barsOff--; openBars(); });
+  $('barsNext').addEventListener('click', function(e){ e.stopPropagation(); if(barsOff < 0){ barsOff++; openBars(); } });
   // guitar and strings: which guitar, which strings, and how many hours have been played on them
   function curGuitar(){
     if(!Array.isArray(store.guitars) || !store.guitars.length){ store.guitars = [{id:'g1', name:'My guitar', strings:'', changedAt:Date.now()}]; store.guitarId = 'g1'; save(); }
@@ -3785,14 +3970,15 @@
     var S = 3, Wc = 390, start = rangeStart(r), items = [];
     if(c){
       var tm = subTimes(c, start);
-      items.push({name:genName(c), color:c.color, t:tm[''] || 0});
+      if(!(c.noGen && subsOf(c).length)) items.push({name:genName(c), color:c.color, t:tm[''] || 0});
       subsOf(c).forEach(function(x){ items.push({name:x.name, color:subColor(c, x), t:tm[x.id] || 0}); });
+      if(tm[DEL] > 0) items.push({name:'', color:delColor(c), t:tm[DEL], noRow:true});
     } else {
       var tt = timesSince(start);
       store.cats.forEach(function(k){ items.push({name:k.name, color:k.color, t:tt[k.id] || 0, cat:k}); });
     }
     var total = 0; items.forEach(function(it){ total += it.t; });
-    var Hc = 120 + 360 + 26 + items.length * 50 + 70;
+    var rowsN = items.filter(function(it){ return !it.noRow; }).length, Hc = 120 + 360 + 26 + rowsN * 50 + 70;
     var cv = document.createElement('canvas'); cv.width = Wc * S; cv.height = Hc * S;
     var x = cv.getContext('2d'); x.scale(S, S);
     var FONT = '"Avenir Next","Helvetica Neue","SF Pro Display","Segoe UI",Roboto,Arial,sans-serif';
@@ -3843,9 +4029,9 @@
       x.fillStyle = 'rgba(0,0,0,.55)'; x.fill(); x.strokeStyle = '#aeb5c0'; x.lineWidth = 1.2;
       x.beginPath(); x.arc(cx, cy, RO, 0, 2 * Math.PI); x.stroke(); x.beginPath(); x.arc(cx, cy, RI, 0, 2 * Math.PI); x.stroke();
     }
-    var ring = !c && store.dailyGoal > 0;
+    var ring = !c && typeof store.dailyGoal === 'number' && store.dailyGoal >= 0;
     if(ring){
-      var gR = 44 * k, gf2 = Math.min(1, total / (store.dailyGoal * goalDays(r) * 60000));
+      var gR = 44 * k, gAmt = store.dailyGoal * goalDays(r) * 60000, gf2 = gAmt > 0 ? Math.min(1, total / gAmt) : 0;
       x.beginPath(); x.arc(cx, cy, gR, 0, 2 * Math.PI); x.strokeStyle = '#242a33'; x.lineWidth = 5.5 * k; x.stroke();
       if(gf2 > 0){ var pgr = x.createLinearGradient(cx - gR, cy - gR, cx + gR, cy + gR); pgr.addColorStop(0, '#7c8594'); pgr.addColorStop(.6, '#ffffff'); pgr.addColorStop(1, '#ffffff');
         x.beginPath(); x.arc(cx, cy, gR, -Math.PI / 2, -Math.PI / 2 + gf2 * 2 * Math.PI); x.strokeStyle = pgr; x.lineCap = 'round'; x.stroke(); x.lineCap = 'butt'; }
@@ -3865,6 +4051,7 @@
     }
     var ry = 120 + 360 + 26;
     items.forEach(function(it){
+      if(it.noRow) return;
       var rx0 = 20, rw = Wc - 40, rh = 40, rr = 20;
       x.beginPath(); x.moveTo(rx0 + rr, ry); x.arcTo(rx0 + rw, ry, rx0 + rw, ry + rh, rr); x.arcTo(rx0 + rw, ry + rh, rx0, ry + rh, rr); x.arcTo(rx0, ry + rh, rx0, ry, rr); x.arcTo(rx0, ry, rx0 + rw, ry, rr); x.closePath();
       x.globalAlpha = .08; x.fillStyle = it.color; x.fill(); x.globalAlpha = 1;
@@ -3878,7 +4065,6 @@
       x.font = '400 13px ' + FONT; spaced((fmt(it.t) + (gms > 0 ? '/' + fmt(gms) : '')).toUpperCase(), rx0 + rw - 14, ry + 25, .3, 'right');
       ry += 50;
     });
-    x.fillStyle = '#8a93a0'; x.font = '500 9px ' + FONT; spaced('PLAY IT CLEAN. THEN A LITTLE FASTER.', Wc / 2, Hc - 30, 2.2);
     return cv;
   }
   var EXT = {'audio/mp4':'m4a', 'audio/aac':'aac', 'audio/mpeg':'mp3', 'audio/webm':'webm', 'audio/ogg':'ogg', 'audio/wav':'wav'};
@@ -4007,22 +4193,25 @@
   }
   var TOURS = {
     home: [
-      {sel:'#donut', shape:'pie', t:'Practice ring · Your practice time this period'},
-      {sel:'#donut .progtrack', shape:'inner', t:'Practice duration ring · Fills toward your daily practice duration'},
-      {sel:'#donut', shape:'ring', t:'Target ring · Target category practice percentage'},
-      {sel:'#legend .pill', fillDemo:true, t:'Categories · Tap to open its exercises, fills as you practice toward percentage goal'},
+      {sel:'#donut', shape:'pie', t:'Practice gauge · Your practice time this period'},
+      {sel:'#donut .progtrack', shape:'inner', t:'Practice amount gauge · Counts your time on the metronome'},
+      {sel:'#donut', shape:'ring', t:'Percent gauge · Percent of practice allotted to each subject'},
+      {sel:'#legend .pill', fillDemo:true, t:'Subjects · Tap to open'},
+      {demo:'hold', rows:'#legend .catblk > .row.pill', t:'Identify · Hold a row to find its slice'},
       {demo:'move', rows:'#legend .catblk > .row.pill', t:'Move · Hold, then drag'},
       {demo:'merge', rows:'#legend .catblk > .row.pill', t:'Merge · Hold over another row'},
-      {demo:'swipe', rows:'#legend .row.pill[data-ec]', t:'Edit · Tap the chevron to open its settings'},
-      {sel:'#legend .addcat', t:'Add · New category'},
-      {sel:'#goalW', t:'Practice duration · Enter daily practice duration'},
-      {sel:'#gtW', t:'Strings · Hours on your strings'}
+      {demo:'swipe', rows:'#legend .row.pill[data-ec]', t:'Expand · Tap the chevron for settings'},
+      {sel:'#legend .addcat', t:'Add · New subject'},
+      {sel:'#goalW', t:'Practice amount · Enter daily practice amount'},
+      {sel:'#gtW', t:'Strings · Hours on your strings'},
+      {sel:'#streakW', t:'Streak · Days in a row you have practiced'},
+      {sel:'#avgW', t:'Averages · Your practice by day, week, month and year'}
     ],
     cat: [
       {sel:'#donut', shape:'pie', t:'Exercises · Time spent on each exercise'},
       {demo:'move', rows:'#legend .row.pill[data-lk]:not([data-lk=\"\"])', t:'Move · Hold, then drag'},
       {demo:'merge', rows:'#legend .row.pill[data-lk]:not([data-lk=\"\"])', t:'Merge · Hold over another row'},
-      {demo:'swipe', rows:'#legend .row.pill[data-ec]', t:'Edit · Tap the chevron to open its settings'},
+      {demo:'swipe', rows:'#legend .row.pill[data-ec]', t:'Expand · Tap the chevron for settings'},
       {sel:'#legend .addbtn', t:'Add · New exercise'}
     ],
     strategy: [
@@ -4034,6 +4223,7 @@
       {sel:'#durLine', t:'Timer · Run length, tap to close'},
       {sel:'#meterLine', t:'Time signature · Subdivision and count-in, tap to close'},
       {sel:'#back', t:'Back · To learning strategies'},
+      {sel:'#hapBtn', t:'Vibrate · Feel the beat'},
       {sel:'#lastW', t:'Clean BPM · Your fastest clean run'},
       {sel:'#goBtn', t:'Start · Count-in, then the click'}
     ]
@@ -4064,23 +4254,25 @@
     }
     if(k === 'welcome'){
       $('suK').textContent = 'Welcome'; $('suT').textContent = 'TOAN Tracker';
-      $('suX').textContent = 'Be your own guide. TOAN shows you how you spend your practice time, so you can point your effort where you want to go, and build the habits that make good guitar playing.';
-      $('suN').textContent = 'Play it clean. Then a little faster.'; $('suNext').textContent = 'Set up';
+      $('suX').innerHTML = '<p>TOAN started as a way to keep my own practice honest. Maybe it will help yours.</p>' +
+        '<p>It works best with exercises you already have, from a book, a course or your lessons. Practice them with the metronome and rate each run.</p>' +
+        '<p>Over time it shows where your practice has gone, what you’ve been skipping, and which exercises are getting cleaner and faster. When something plateaus, you’ll see it, and you can adjust.</p>';
+      $('suN').textContent = ''; $('suNext').textContent = 'Set up';
     } else if(k === 'goal'){
-      $('suK').textContent = 'Step 1 of 4'; $('suT').textContent = 'Practice duration';
+      $('suK').textContent = 'Step 1 of 4'; $('suT').textContent = 'Practice amount';
       $('suX').textContent = 'How long do you want to practice each day?';
       pick([[15, '15 minutes'], [30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours']], su.goal, function(v){ su.goal = v; });
-      $('suN').textContent = 'The practice duration ring and the category rows fill as you practice toward it. Change it anytime with the target icon.';
+      $('suN').textContent = '';
       $('suNext').textContent = 'Next';
     } else if(k === 'cats'){
       $('suK').textContent = 'Step 2 of 4'; $('suT').textContent = 'What you practice';
-      $('suX').textContent = 'Choose the categories you will use.';
+      $('suX').textContent = 'Choose the subjects you will use.';
       pick(store.cats.map(function(c){ return [c.id, c.name]; }), su.keep, function(id){
         var i = su.keep.indexOf(id); if(i >= 0){ if(su.keep.length > 1) su.keep.splice(i, 1); } else su.keep.push(id);
       }, true);
       // plus pill: type your own category in place
       if(su.adding){
-        var ni = document.createElement('input'); ni.type = 'text'; ni.maxLength = 20; ni.placeholder = 'Name'; ni.className = 'sunew'; ni.setAttribute('aria-label', 'New category name');
+        var ni = document.createElement('input'); ni.type = 'text'; ni.maxLength = 20; ni.placeholder = 'Name'; ni.className = 'sunew'; ni.setAttribute('aria-label', 'New subject name');
         var done = false;
         function addIt(){ if(done) return; done = true; var v = ni.value.trim().slice(0, 20); su.adding = false;
           if(v){ addCatNamed(v); var nc = store.cats[store.cats.length - 1]; su.keep.push(nc.id); (su.added = su.added || []).push(nc.id); } renderSetup(); }
@@ -4088,14 +4280,14 @@
         ni.addEventListener('blur', addIt);
         ch.appendChild(ni); setTimeout(function(){ ni.focus(); }, 30);
       } else if(store.cats.length < 12){
-        var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'suplus'; pb.textContent = '+'; pb.setAttribute('aria-label', 'Add your own category');
+        var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'suplus'; pb.textContent = '+'; pb.setAttribute('aria-label', 'Add your own subject');
         pb.addEventListener('click', function(){ su.adding = true; renderSetup(); });
         ch.appendChild(pb);
       }
-      $('suN').textContent = 'Tap a category to keep it or leave it out. Add your own with the plus.';
+      $('suN').textContent = 'Tap a subject to keep it or leave it out. Add your own with the plus.';
       $('suNext').textContent = 'Next';
     } else if(k === 'targets'){
-      $('suK').textContent = 'Step 3 of 4'; $('suT').textContent = 'Target percentages';
+      $('suK').textContent = 'Step 3 of 4'; $('suT').textContent = 'Percent of practice';
       $('suX').textContent = 'How do you want to split your practice time?';
       var kept = store.cats.filter(function(c){ return su.keep.indexOf(c.id) >= 0; });
       if(!su.targets || Object.keys(su.targets).sort().join() !== kept.map(function(c){ return c.id; }).sort().join()){
@@ -4112,7 +4304,7 @@
       ch.appendChild(pv);
       kept.forEach(function(c){
         var row = document.createElement('div'); row.className = 'sutrow'; row.style.setProperty('--pc', c.color);
-        row.innerHTML = '<i></i><span class="sun2">' + esc(c.name) + '</span><button type="button" class="sb" aria-label="Less">&minus;</button><b>' + su.targets[c.id] + '</b><button type="button" class="sb" aria-label="More">+</button>';
+        row.innerHTML = '<i></i><span class="sun2">' + esc(c.name) + '</span><button type="button" class="sb" aria-label="Less">&minus;</button><b>' + su.targets[c.id] + '%</b><button type="button" class="sb" aria-label="More">+</button>';
         var bs = row.querySelectorAll('button');
         bs[0].addEventListener('click', function(){ su.targets[c.id] = Math.max(0, su.targets[c.id] - 5); renderSetup(); });
         // plus: uses unassigned percent first; at 100 it takes 5 from the largest other category
@@ -4127,8 +4319,7 @@
         bs[1].disabled = su.targets[c.id] >= 100;
         ch.appendChild(row);
       });
-      $('suN').textContent = tot < 100 ? (100 - tot) + ' percent not assigned yet. ' : '';
-      $('suN').textContent += 'These make the target ring. Each row fills as you practice toward its share.';
+      $('suN').textContent = tot < 100 ? (100 - tot) + ' percent not assigned yet.' : '';
       $('suNext').textContent = 'Next';
     } else if(k === 'strings'){
       $('suK').textContent = 'Step 4 of 4'; $('suT').textContent = 'Strings';
@@ -4137,7 +4328,7 @@
       var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40; inp.placeholder = 'String type (optional)'; inp.value = su.strings;
       inp.setAttribute('aria-label', 'String type, optional'); inp.addEventListener('input', function(){ su.strings = inp.value; });
       ch.appendChild(inp);
-      $('suN').textContent = 'Practice time adds up on your strings so you know when to change them. See it with the sound-hole icon.' + (store.log.length ? ' Leave it unpicked to keep the hours already counted.' : '');
+      $('suN').textContent = store.log.length ? 'Leave it unpicked to keep the hours already counted.' : '';
       $('suNext').textContent = 'Next';
     } else {
       $('suK').textContent = 'Ready'; $('suT').textContent = 'You are set';
@@ -4165,7 +4356,7 @@
       // setup skipped: categories typed in during it are not kept
       store.cats = store.cats.filter(function(c){ return su.added.indexOf(c.id) < 0 || store.log.some(function(e){ return e.c === c.id; }); });
     }
-    store.setupDone = true; store.lastDay = todayKey(); save();
+    store.setupDone = true; store.lastSeen = Date.now(); save();
     clearInterval(su.beat); $('setup').classList.remove('show'); su = null;
     renderHome(); setTimeout(function(){ startTour('home'); }, 350);
   }
@@ -4234,7 +4425,7 @@
   var demo = null;
   function demoRows(st){
     var a = Array.prototype.filter.call(document.querySelectorAll(st.rows), function(e){ var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-    var need = st.demo === 'swipe' ? 1 : 2;
+    var need = st.demo === 'swipe' || st.demo === 'hold' ? 1 : 2;
     return a.length >= need ? a.slice(0, need) : null;
   }
   // the two rows as one box, for the lit-up hole in the dimmed screen
@@ -4242,7 +4433,7 @@
     var rs = demoRows(st); if(!rs) return null;
     var extra = st.demo === 'swipe' ? 196 : 0;
     return {getBoundingClientRect:function(){
-      var a = rs[0].getBoundingClientRect(), b = (rs[1] || rs[0]).getBoundingClientRect();
+      var a = rs[0].getBoundingClientRect(), b = st.demo === 'hold' ? $('donut').getBoundingClientRect() : (rs[1] || rs[0]).getBoundingClientRect();
       var bot = Math.max(a.bottom, b.bottom) + extra;
       return {left:Math.min(a.left, b.left), top:Math.min(a.top, b.top), right:Math.max(a.right, b.right), bottom:bot,
               width:Math.max(a.right, b.right) - Math.min(a.left, b.left), height:bot - Math.min(a.top, b.top)};
@@ -4296,10 +4487,17 @@
       var off = 0, gapL = 2.2;
       cats.forEach(function(c){
         var f = tsum > 0 ? (c.target > 0 ? c.target / tsum : 0) : 1 / cats.length; if(!(f > 0)) return;
-        var L = f * C, dl = Math.max(L - gapL, 0.6);
-        var p0 = hexToHsl(c.color), deep = hslToHex(p0.h, Math.min(1, p0.s * 1.05), p0.l * 0.55);
-        inner += '<circle cx="100" cy="100" r="68" fill="none" stroke="' + V(deep) + '" stroke-width="36" stroke-dasharray="' + dl.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-(off + gapL / 2)).toFixed(2) + '" transform="rotate(-90 100 100)"/>' +
-                 '<circle cx="100" cy="100" r="74" fill="none" stroke="' + V(c.color) + '" stroke-width="24" stroke-dasharray="' + (dl * 74 / 68).toFixed(2) + ' ' + (2 * Math.PI * 74).toFixed(2) + '" stroke-dashoffset="' + (-(off + gapL / 2) * 74 / 68).toFixed(2) + '" transform="rotate(-90 100 100)"/>';
+        var L = f * C, p0 = hexToHsl(c.color), deep = hslToHex(p0.h, Math.min(1, p0.s * 1.05), p0.l * 0.55);
+        var a0 = off / C * 2 * Math.PI - Math.PI / 2, a1 = (off + L) / C * 2 * Math.PI - Math.PI / 2, ga = gapL / 2 / 68;
+        if(f < 1){ a0 += ga; a1 -= ga; }
+        function pt(rr, a){ return (100 + rr * Math.cos(a)).toFixed(2) + ' ' + (100 + rr * Math.sin(a)).toFixed(2); }
+        var big = a1 - a0 > Math.PI ? 1 : 0, gid = 'rdg' + (off.toFixed(0));
+        var d2 = f >= 1 ? 'M186 100A86 86 0 1 1 14 100A86 86 0 1 1 186 100ZM150 100A50 50 0 1 0 50 100A50 50 0 1 0 150 100Z'
+          : 'M' + pt(86, a0) + 'A86 86 0 ' + big + ' 1 ' + pt(86, a1) + 'L' + pt(50, a1) + 'A50 50 0 ' + big + ' 0 ' + pt(50, a0) + 'Z';
+        var g1 = f >= 1 ? '14 100' : pt(68, a0), g2 = f >= 1 ? '186 100' : pt(68, a1);
+        inner += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + g1.split(' ')[0] + '" y1="' + g1.split(' ')[1] + '" x2="' + g2.split(' ')[0] + '" y2="' + g2.split(' ')[1] + '">' +
+                 '<stop offset="0" stop-color="' + deep + '" style="stop-color:' + V(deep) + '"/><stop offset="1" stop-color="' + c.color + '" style="stop-color:' + V(c.color) + '"/></linearGradient>' +
+                 '<path d="' + d2 + '" fill-rule="evenodd" fill="url(#' + gid + ')"/>';
         off += L;
       });
     } else Array.prototype.forEach.call(parts, function(e){ inner += e.outerHTML; });
@@ -4323,6 +4521,7 @@
     fillDemoStop(); ringDemoStop();
     if(!demo) return;
     demo.timers.forEach(clearTimeout);
+    if(demo.cleanup) demo.cleanup();
     demo.real.forEach(function(e){ e.style.visibility = ''; });
     demo.box.remove();
     demo = null;
@@ -4334,6 +4533,7 @@
     $('tour').appendChild(box);
     var d = demo = {timers:[], real:real, box:box, key:rectKey(real[0].getBoundingClientRect())};
     if(st.demo === 'swipe'){ demoSwipe(st, real[0], box, d); return; }
+    if(st.demo === 'hold'){ demoHold(real[0], box, d); return; }
     var ra = real[0].getBoundingClientRect(), rb = real[1].getBoundingClientRect(), step = rb.top - ra.top;
     // copies of the real rows sit exactly over them; the real rows hide underneath
     var rows = real.map(function(e, k){
@@ -4429,7 +4629,7 @@
     var achev = A.querySelector('.chev');
     f.style.left = fx + 'px'; f.style.top = fy + 'px';
     // the editor that opens: the same items the real one holds
-    var items = expandedCat() ? ['Name', 'Goal BPM', 'Add or remove time', 'Delete exercise'] : ['Name', 'Target percent of practice', 'Add or remove time', 'Delete category'];
+    var items = expandedCat() ? ['Name', 'Goal BPM', 'Add or remove time', 'Delete exercise'] : ['Name', 'Percent of practice', 'Add or remove time', 'Delete subject'];
     var ed = document.createElement('div'); ed.className = 'tdedit';
     ed.style.left = r.left + 'px'; ed.style.top = (r.bottom + 6) + 'px'; ed.style.width = r.width + 'px';
     ed.style.setProperty('--pc', getComputedStyle(real).getPropertyValue('--pc'));
@@ -4448,6 +4648,28 @@
       at(4250, function(){ fdot.classList.remove('on'); if(achev) achev.classList.remove('up'); A.classList.remove('dopen'); ed.classList.remove('show'); });
       at(4700, function(){ f.classList.remove('show'); lab.textContent = ''; });
       at(5600, run);
+    }
+    run();
+  }
+  // hold demo: the finger holds a row (three beat dots count the hold), then its slice lights up and the rest dim
+  function demoHold(real, box, d){
+    var r = real.getBoundingClientRect(), key = real.getAttribute('data-lk');
+    var f = document.createElement('div'); f.className = 'tdf';
+    f.innerHTML = '<div class="tdh"><span class="beat"></span><span class="beat"></span><span class="beat"></span></div><div class="beat"></div><div class="tdl"></div>';
+    box.appendChild(f);
+    f.style.left = (r.left + r.width * 0.42) + 'px'; f.style.top = (r.top + r.height / 2) + 'px';
+    var holds = f.children[0], hd = holds.children, fdot = f.children[1], lab = f.children[2];
+    d.cleanup = function(){ matchKey(null); };
+    function at(ms, fn){ d.timers.push(setTimeout(function(){ if(demo === d) fn(); }, ms)); }
+    function run(){
+      matchKey(null); f.classList.remove('show'); fdot.classList.remove('on'); holds.classList.remove('show'); lab.textContent = '';
+      Array.prototype.forEach.call(hd, function(x){ x.classList.remove('on'); });
+      at(350, function(){ f.classList.add('show'); fdot.classList.add('on'); holds.classList.add('show'); lab.textContent = 'Hold'; });
+      [0, 1, 2].forEach(function(k){ at(530 + k * 230, function(){ hd[k].classList.add('on'); }); });
+      at(1300, function(){ holds.classList.remove('show'); matchKey(key, true); lab.textContent = 'Its slice lights up'; });
+      at(3400, function(){ fdot.classList.remove('on'); matchKey(null); lab.textContent = 'Let go'; });
+      at(3900, function(){ f.classList.remove('show'); lab.textContent = ''; });
+      at(4700, run);
     }
     run();
   }
@@ -4548,8 +4770,8 @@
 
   renderHome();
   fitTitle();
-  setTimeout(function(){ if(!store.setupDone) openSetup(); else if(!store.tour.home) startTour('home'); else maybeWelcome(); }, 500);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(maybeWelcome, 400); });
+  setTimeout(function(){ if(!store.setupDone) openSetup(); else if(!store.tour.home) startTour('home'); else maybeWelcome(); markSeen(); }, 500);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(function(){ maybeWelcome(); markSeen(); }, 400); });
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 })();
 </script>
