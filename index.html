@@ -540,6 +540,7 @@
   .cele .ck{font-size:11px;letter-spacing:.24em;color:var(--cc)}
   .cbig{font-family:var(--disp);font-size:34px;font-weight:300;letter-spacing:.02em;margin:10px 0 6px}
   .csub{font-size:12.5px;letter-spacing:.06em;color:var(--muted);line-height:1.4}
+  .csub:empty{display:none}
   .ctip{font-size:15px;line-height:1.45;color:var(--text);margin:14px 2px 0}
   .ctip:empty{display:none}
   .ctip small{display:block;margin-top:10px;font-size:10px;letter-spacing:.18em;color:var(--muted)}
@@ -616,6 +617,7 @@
   .pgraph{margin:6px 4px 4px 18px;padding:10px 12px 6px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
   .pgk{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:4px}
   .pgk span:last-child{color:var(--text);text-align:right}
+  .pgk span:only-child{color:var(--muted)}
   .pgraph svg{display:block;width:100%;height:auto}
   .pgt{font-size:8.5px;letter-spacing:.08em;fill:#8a93a0;text-transform:uppercase}
   .pgnone{font-size:11px;letter-spacing:.06em;line-height:1.5;color:var(--muted);padding:4px 0 6px}
@@ -898,7 +900,7 @@
   var KEY = 'woodshed.v1';
   // RESET_ON_NEW_BUILD true: a new BUILD clears saved data once, so the build opens like a first launch (for testing).
   // Keep it false for builds people use: their practice data is kept across updates.
-  var BUILD = '17.0-12';
+  var BUILD = '17.0-14';
   var RESET_ON_NEW_BUILD = false; // OFF: saved practice data is kept when a new build is uploaded
   // ON while testing: each new BUILD opens with setup and every tour again, and keeps all practice data. Set false before release.
   var INTRO_ON_NEW_BUILD = true;
@@ -1392,23 +1394,15 @@
   }
   var UNIT_WORD = {day:'day', week:'week', month:'month', year:'year', all:'all time'};
   // day streak: consecutive days with practice, counting today, or up to yesterday if today is still open.
-  // One missed day is forgiven (never miss twice); a second within 7 days ends it.
+  // Strict: one day without practice ends it.
   function calcStreak(){
     var DAY = 864e5, today = new Date(); today.setHours(0, 0, 0, 0);
     var days = {};
     store.log.forEach(function(e){ if(e.t > 0 && e.ms > 0){ var d = new Date(e.t); d.setHours(0, 0, 0, 0); days[d.getTime()] = 1; } });
     function dayBefore(t){ var d = new Date(t); d.setDate(d.getDate() - 1); return d.getTime(); }
-    var c0 = days[today.getTime()] ? today.getTime() : dayBefore(today.getTime()), streak = 0, lastMiss = null;
-    for(var guard = 0; guard < 4000; guard++){
-      if(days[c0]) streak++;
-      else {
-        if(lastMiss !== null && lastMiss - c0 < 7 * DAY) break;
-        lastMiss = c0;
-      }
-      c0 = dayBefore(c0);
-    }
-    var y = dayBefore(today.getTime());
-    return {n:streak, back:!!days[today.getTime()] && !days[y] && streak > 1};
+    var c0 = days[today.getTime()] ? today.getTime() : dayBefore(today.getTime()), streak = 0;
+    for(var guard = 0; guard < 4000 && days[c0]; guard++){ streak++; c0 = dayBefore(c0); }
+    return {n:streak};
   }
   function renderCorners(ex){
     var hide = !!ex || editing;
@@ -2107,12 +2101,12 @@
     });
     var pts = Object.keys(days).map(Number).sort(function(a, b){ return a - b; }).map(function(k){ return {t:k, b:days[k]}; });
     if(pts.length < 2){
-      box.innerHTML = '<div class="pgk">Progress</div><div class="pgnone">' + (pts.length ? 'One day so far at ' + pts[0].b + ' BPM. Practice on another day to start the line.' : 'Practice with the metronome to start the line.') + '</div>';
+      box.innerHTML = '<div class="pgk"><span>Progress</span></div><div class="pgnone">Practice on multiple days to see the graph.</div>';
       return box;
     }
     var last = pts[pts.length - 1], g = goal > 0 ? Math.round(goal) : 0, projT = null, note = '';
-    // recent pace: a straight-line fit over the last few days
-    var recent = pts.slice(-4), n = recent.length, mx = 0, my = 0; // the last four practice days decide whether it is still climbing
+    // recent pace: a straight-line fit over the last four practice days
+    var recent = pts.slice(-4), n = recent.length, mx = 0, my = 0;
     recent.forEach(function(q){ mx += q.t / DAYM; my += q.b; }); mx /= n; my /= n;
     var sxy = 0, sxx = 0; recent.forEach(function(q){ var dx = q.t / DAYM - mx; sxy += dx * (q.b - my); sxx += dx * dx; });
     var slope = sxx > 0 ? sxy / sxx : 0; // BPM per day
@@ -2548,7 +2542,8 @@
   // the strategy last used here; older saves only knew guided, metronome (with speed or silent switched on) and timer
   function stratOf(t){
     if(t && ['guided', 'speed', 'silent', 'metro', 'timer'].indexOf(t.strat) >= 0) return t.strat;
-    var m = t ? modeOf(t) : 'guided';
+    if(!t || (!t.mode && !t.level)) return 'metro';   // never set up: plain metronome (one with a Clean BPM keeps Guided)
+    var m = modeOf(t);
     if(m === 'timer') return 'timer';
     if(m === 'click') return store.trainer.on ? 'speed' : store.gaps.on ? 'silent' : 'metro';
     return 'guided';
@@ -2658,9 +2653,9 @@
     c.style.setProperty('--cc', '#d5dae2'); c.classList.remove('tiponly');
     $('celeK').textContent = 'Today';
     $('celeT').textContent = st.n ? 'Day ' + st.n + ' streak' : 'Welcome back';
-    $('celeS').textContent = st.n ? 'Practice today to keep it going' : 'Practice today to start a streak';
+    $('celeS').textContent = '';
     $('celePlay').innerHTML = '';
-    $('celeTip').innerHTML = esc(tip[0]) + '<small>' + esc(tip[1]) + '</small>';
+    $('celeTip').innerHTML = esc(tip[0]);
     $('celeOk').textContent = 'Start';
     c.classList.add('show');
   }
@@ -3546,7 +3541,7 @@
   });
   window.addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && !inPractice) spinLogo(); });
-  var TIPS = [["Slow down until it's perfect. Clean reps at a slow tempo build skill faster than sloppy reps at speed.", "The Talent Code"], ["Practice at the edge: just past what you can do. The small struggle is where the learning happens.", "The Talent Code"], ["Break a hard passage into small chunks. Master each piece, then link them together.", "The Talent Code"], ["Mistakes are information. Notice exactly where it broke, fix that spot, then play it again.", "The Talent Code"], ["Watch a player you admire, then copy one small thing. Imitation is how skills spread.", "The Talent Code"], ["Take in the whole piece first. Listen to it all the way through before you chop it up.", "The Talent Code"], ["Reach, miss, adjust, reach again. That loop is what deep practice looks like.", "The Talent Code"], ["Feeling clumsy at the edge is a good sign. It means you're building something new.", "The Talent Code"], ["Get one bar right, then two, then four. Grow the passage outward from what's clean.", "The Talent Code"], ["Repetition still matters. Skills get faster and more automatic the more clean reps you stack.", "The Talent Code"], ["Practice the transition, not just the parts. The jump between two chords is its own skill.", "The Talent Code"], ["Make it obvious: leave your guitar on a stand, not in its case.", "Atomic Habits"], ["Make it easy: on a busy day, play for just two minutes. Showing up is the habit.", "Atomic Habits"], ["Never miss twice. One skipped day is life; two starts a new habit.", "Atomic Habits"], ["Stack it: practice right after something you already do every day, like your morning coffee.", "Atomic Habits"], ["Set a time and place: \"I'll practice at 7pm in the living room\" beats \"I'll practice later.\"", "Atomic Habits"], ["Reduce friction. Keep picks, capo and tuner next to the guitar so starting takes seconds.", "Atomic Habits"], ["Make distractions harder: put your phone on Do Not Disturb before you start.", "Atomic Habits"], ["Pair practice with something you enjoy: your favorite tea, a good chair, the window light.", "Atomic Habits"], ["Join a culture where practice is normal. Friends who play make practicing feel natural.", "Atomic Habits"], ["Don't break the chain. A visible streak makes you want to keep it going.", "Atomic Habits"], ["Have one clear goal per session: one passage, one tempo, one problem to solve.", "Deliberate practice"], ["Short, focused sessions beat long, distracted ones. Ten sharp minutes counts.", "Deliberate practice"], ["Right after your warm-up, tackle the hardest part while you're freshest.", "Deliberate practice"], ["Know what good sounds like. Build a clear picture of the target before you chase it.", "Deliberate practice"], ["Find your weakest spot and spend most of your time there.", "Deliberate practice"], ["Plan before you play: what will you work on, and how will you know it's better?", "Deliberate practice"], ["Rest when your focus fades. Tired, sloppy reps teach your hands the wrong thing.", "Deliberate practice"], ["Change the task when you stall. Try a new rhythm, a new tempo, or a new fingering.", "Deliberate practice"], ["Write down what worked. A one-line note today saves you ten minutes tomorrow.", "Deliberate practice"], ["Practice like you'll perform. Run it once a session as if someone is listening.", "Deliberate practice"], ["Effort without attention is just playing. Stay curious about what's happening in your hands.", "Deliberate practice"], ["Measure progress in weeks, not days. Day-to-day changes are too small to notice.", "Deliberate practice"], ["Sleep locks in practice. A passage that fought you tonight is often easier tomorrow.", "Learning science"], ["Spread it out. Three short sessions in a week beat one long one.", "Learning science"], ["Mix it up. Switching between two or three skills feels harder but often sticks better.", "Learning science"], ["Vary the practice: same lick, different tempos, positions and dynamics. Variety makes it robust.", "Learning science"], ["Take short breaks. A few minutes away can help your brain lock in what you just did.", "Learning science"], ["Mental practice helps. Picture your fingers playing the passage when you're away from the guitar.", "Learning science"], ["Focus on the sound, not your fingers. An outward focus often makes movement smoother.", "Learning science"], ["Come back to old material. A quick review keeps skills from fading.", "Learning science"], ["Practice feels worse but sticks better when it's varied. Don't judge a session by how smooth it felt.", "Learning science"], ["Stop while it's still clean. Ending on a good rep is what your hands will remember.", "Learning science"], ["Get enough rest between hard sessions. Recovery is part of practice.", "Learning science"], ["Relax. Check your shoulders, jaw and fretting thumb. Tension is the speed limit.", "Guitar technique"], ["Use the lightest touch that still sounds clean. Less pressure means faster, easier hands.", "Guitar technique"], ["Keep fingers close to the strings. Small movements are fast movements.", "Guitar technique"], ["Fret just behind the fret wire, not on top or in the middle. Less effort, cleaner note.", "Guitar technique"], ["Mute what you're not playing. Clean playing is as much about silence as sound.", "Guitar technique"], ["Watch your picking hand. Most speed problems are sync problems between the two hands.", "Guitar technique"], ["Keep your pick strokes small. A big swing wastes time and accuracy.", "Guitar technique"], ["Tune before every session. Practicing out of tune trains your ear wrong.", "Guitar technique"], ["Check your posture. Sit tall, guitar close, neck slightly up.", "Guitar technique"], ["Keep your fretting thumb relaxed behind the neck. A death grip slows everything down.", "Guitar technique"], ["Play chord changes slowly with your eyes closed. Feel the shapes instead of looking.", "Guitar technique"], ["Move all fingers of a chord together. Land them at once, not one at a time.", "Guitar technique"], ["Leave a finger down when chords share a note. Pivot fingers make changes easier.", "Guitar technique"], ["Practice with a clean tone first. Distortion hides mistakes.", "Guitar technique"], ["Count out loud. If you can't count it, you don't know the rhythm yet.", "Guitar technique"], ["Tap your foot. Your body keeping time frees your hands to play.", "Guitar technique"], ["Play quietly sometimes. Soft playing reveals uneven notes that loud playing hides.", "Guitar technique"], ["Strum from the wrist and keep your arm moving even on the beats you skip.", "Guitar technique"], ["Learn the notes you're playing. Knowing the fretboard turns shapes into music.", "Guitar technique"], ["Practice scales with a purpose: as melodies, in sequences, or over a backing track.", "Guitar technique"], ["Short nails on your fretting hand help notes ring clean.", "Guitar technique"], ["Pain is a stop sign, not a challenge. Rest and check your technique.", "Guitar technique"], ["Change strings when they go dull. Fresh strings are easier to play in tune.", "Guitar technique"], ["Learn songs, not just exercises. Music is the point of all the technique.", "Guitar technique"], ["Can't play it slow? You can't play it fast. Speed is accuracy, repeated.", "Rhythm"], ["Try the click on 2 and 4. It makes you feel the groove instead of chasing beats.", "Rhythm"], ["Half-time practice: set the click to half your tempo and fill the space yourself.", "Rhythm"], ["Play right on the click until it disappears. When you can't hear it, you're locked in.", "Rhythm"], ["Speed bursts: play a short fragment fast, then rest. Short bursts build speed without tension.", "Rhythm"], ["Practice rhythms on one muted string first. Get the timing right before adding notes.", "Rhythm"], ["Subdivide in your head. Feeling the eighth notes keeps quarter notes even.", "Rhythm"], ["Record with the click, then listen without it. Is your time still steady?", "Rhythm"], ["Play the same phrase at three tempos: slow, medium and just over your edge.", "Rhythm"], ["Grade honestly. Your Clean BPM is only as true as your Clean grades.", "TOAN"], ["Silent mode tests your inner clock. If you drift when the click drops out, slow down.", "TOAN"], ["Record yourself. You hear things while listening back that you miss while playing.", "TOAN"], ["Star a take you're proud of. Months from now, it shows how far you've come.", "TOAN"], ["Listen to Day one now and then. Progress is easy to forget until you hear it.", "TOAN"], ["A Rough grade isn't failure. It just tells Guided mode where your edge is today.", "TOAN"], ["Find your BPM again after a break. Your edge moves, and that's normal.", "TOAN"], ["Set a goal BPM for each piece. A target makes every small step count.", "TOAN"], ["Use exercises to split a song into sections. Practice the hard part on its own.", "TOAN"], ["Check the practice gauge now and then. Are you practicing what you need, or just what's fun?", "TOAN"], ["Set a practice goal you can hit on a bad week. Consistency beats intensity.", "TOAN"], ["Timer only is for playing along: songs, lessons, or just exploring ideas.", "TOAN"], ["Close is a fine grade. Holding the BPM while it settles is part of the process.", "TOAN"], ["Warm up slowly. Easy chromatic runs or open chords get your hands ready before the hard stuff.", "Guitar technique"], ["Practice the way you'll play: standing if you'll stand, with a strap, at real volume.", "Learning science"], ["Play it once without stopping, mistakes and all. Real playing means keeping going.", "Guitar technique"], ["Hear it before you play it. Hum or imagine the phrase first, then let your hands follow.", "Guitar technique"], ["Compare yourself to last month, not to other players.", "Mindset"], ["Have fun at the end. Five minutes of just playing reminds you why you practice.", "Mindset"], ["Learn by ear sometimes. Working out a melody trains your ear and your hands together.", "Guitar technique"], ["Play with others when you can. Nothing tests your timing like a real band.", "Guitar technique"]];
+  var TIPS = [["Slow down until it's perfect. Clean reps at a slow tempo build skill faster than sloppy reps at speed.", "The Talent Code"], ["Practice at the edge: just past what you can do. The small struggle is where the learning happens.", "The Talent Code"], ["Break a hard passage into small chunks. Master each piece, then link them together.", "The Talent Code"], ["Mistakes are information. Notice exactly where it broke, fix that spot, then play it again.", "The Talent Code"], ["Watch a player you admire, then copy one small thing. Imitation is how skills spread.", "The Talent Code"], ["Take in the whole piece first. Listen to it all the way through before you chop it up.", "The Talent Code"], ["Reach, miss, adjust, reach again. That loop is what deep practice looks like.", "The Talent Code"], ["Feeling clumsy at the edge is a good sign. It means you're building something new.", "The Talent Code"], ["Get one bar right, then two, then four. Grow the passage outward from what's clean.", "The Talent Code"], ["Repetition still matters. Skills get faster and more automatic the more clean reps you stack.", "The Talent Code"], ["Practice the transition, not just the parts. The jump between two chords is its own skill.", "The Talent Code"], ["Make it obvious: leave your guitar on a stand, not in its case.", "Atomic Habits"], ["Make it easy: on a busy day, play for just two minutes. Showing up is the habit.", "Atomic Habits"], ["Stack it: practice right after something you already do every day, like your morning coffee.", "Atomic Habits"], ["Set a time and place: \"I'll practice at 7pm in the living room\" beats \"I'll practice later.\"", "Atomic Habits"], ["Reduce friction. Keep picks, capo and tuner next to the guitar so starting takes seconds.", "Atomic Habits"], ["Make distractions harder: put your phone on Do Not Disturb before you start.", "Atomic Habits"], ["Pair practice with something you enjoy: your favorite tea, a good chair, the window light.", "Atomic Habits"], ["Join a culture where practice is normal. Friends who play make practicing feel natural.", "Atomic Habits"], ["Don't break the chain. A visible streak makes you want to keep it going.", "Atomic Habits"], ["Have one clear goal per session: one passage, one tempo, one problem to solve.", "Deliberate practice"], ["Short, focused sessions beat long, distracted ones. Ten sharp minutes counts.", "Deliberate practice"], ["Right after your warm-up, tackle the hardest part while you're freshest.", "Deliberate practice"], ["Know what good sounds like. Build a clear picture of the target before you chase it.", "Deliberate practice"], ["Find your weakest spot and spend most of your time there.", "Deliberate practice"], ["Plan before you play: what will you work on, and how will you know it's better?", "Deliberate practice"], ["Rest when your focus fades. Tired, sloppy reps teach your hands the wrong thing.", "Deliberate practice"], ["Change the task when you stall. Try a new rhythm, a new tempo, or a new fingering.", "Deliberate practice"], ["Write down what worked. A one-line note today saves you ten minutes tomorrow.", "Deliberate practice"], ["Practice like you'll perform. Run it once a session as if someone is listening.", "Deliberate practice"], ["Effort without attention is just playing. Stay curious about what's happening in your hands.", "Deliberate practice"], ["Measure progress in weeks, not days. Day-to-day changes are too small to notice.", "Deliberate practice"], ["Sleep locks in practice. A passage that fought you tonight is often easier tomorrow.", "Learning science"], ["Spread it out. Three short sessions in a week beat one long one.", "Learning science"], ["Mix it up. Switching between two or three skills feels harder but often sticks better.", "Learning science"], ["Vary the practice: same lick, different tempos, positions and dynamics. Variety makes it robust.", "Learning science"], ["Take short breaks. A few minutes away can help your brain lock in what you just did.", "Learning science"], ["Mental practice helps. Picture your fingers playing the passage when you're away from the guitar.", "Learning science"], ["Focus on the sound, not your fingers. An outward focus often makes movement smoother.", "Learning science"], ["Come back to old material. A quick review keeps skills from fading.", "Learning science"], ["Practice feels worse but sticks better when it's varied. Don't judge a session by how smooth it felt.", "Learning science"], ["Stop while it's still clean. Ending on a good rep is what your hands will remember.", "Learning science"], ["Get enough rest between hard sessions. Recovery is part of practice.", "Learning science"], ["Relax. Check your shoulders, jaw and fretting thumb. Tension is the speed limit.", "Guitar technique"], ["Use the lightest touch that still sounds clean. Less pressure means faster, easier hands.", "Guitar technique"], ["Keep fingers close to the strings. Small movements are fast movements.", "Guitar technique"], ["Fret just behind the fret wire, not on top or in the middle. Less effort, cleaner note.", "Guitar technique"], ["Mute what you're not playing. Clean playing is as much about silence as sound.", "Guitar technique"], ["Watch your picking hand. Most speed problems are sync problems between the two hands.", "Guitar technique"], ["Keep your pick strokes small. A big swing wastes time and accuracy.", "Guitar technique"], ["Tune before every session. Practicing out of tune trains your ear wrong.", "Guitar technique"], ["Check your posture. Sit tall, guitar close, neck slightly up.", "Guitar technique"], ["Keep your fretting thumb relaxed behind the neck. A death grip slows everything down.", "Guitar technique"], ["Play chord changes slowly with your eyes closed. Feel the shapes instead of looking.", "Guitar technique"], ["Move all fingers of a chord together. Land them at once, not one at a time.", "Guitar technique"], ["Leave a finger down when chords share a note. Pivot fingers make changes easier.", "Guitar technique"], ["Practice with a clean tone first. Distortion hides mistakes.", "Guitar technique"], ["Count out loud. If you can't count it, you don't know the rhythm yet.", "Guitar technique"], ["Tap your foot. Your body keeping time frees your hands to play.", "Guitar technique"], ["Play quietly sometimes. Soft playing reveals uneven notes that loud playing hides.", "Guitar technique"], ["Strum from the wrist and keep your arm moving even on the beats you skip.", "Guitar technique"], ["Learn the notes you're playing. Knowing the fretboard turns shapes into music.", "Guitar technique"], ["Practice scales with a purpose: as melodies, in sequences, or over a backing track.", "Guitar technique"], ["Short nails on your fretting hand help notes ring clean.", "Guitar technique"], ["Pain is a stop sign, not a challenge. Rest and check your technique.", "Guitar technique"], ["Change strings when they go dull. Fresh strings are easier to play in tune.", "Guitar technique"], ["Learn songs, not just exercises. Music is the point of all the technique.", "Guitar technique"], ["Can't play it slow? You can't play it fast. Speed is accuracy, repeated.", "Rhythm"], ["Try the click on 2 and 4. It makes you feel the groove instead of chasing beats.", "Rhythm"], ["Half-time practice: set the click to half your tempo and fill the space yourself.", "Rhythm"], ["Play right on the click until it disappears. When you can't hear it, you're locked in.", "Rhythm"], ["Speed bursts: play a short fragment fast, then rest. Short bursts build speed without tension.", "Rhythm"], ["Practice rhythms on one muted string first. Get the timing right before adding notes.", "Rhythm"], ["Subdivide in your head. Feeling the eighth notes keeps quarter notes even.", "Rhythm"], ["Record with the click, then listen without it. Is your time still steady?", "Rhythm"], ["Play the same phrase at three tempos: slow, medium and just over your edge.", "Rhythm"], ["Grade honestly. Your Clean BPM is only as true as your Clean grades.", "TOAN"], ["Silent mode tests your inner clock. If you drift when the click drops out, slow down.", "TOAN"], ["Record yourself. You hear things while listening back that you miss while playing.", "TOAN"], ["Star a take you're proud of. Months from now, it shows how far you've come.", "TOAN"], ["Listen to Day one now and then. Progress is easy to forget until you hear it.", "TOAN"], ["A Rough grade isn't failure. It just tells Guided mode where your edge is today.", "TOAN"], ["Find your BPM again after a break. Your edge moves, and that's normal.", "TOAN"], ["Set a goal BPM for each piece. A target makes every small step count.", "TOAN"], ["Use exercises to split a song into sections. Practice the hard part on its own.", "TOAN"], ["Check the practice gauge now and then. Are you practicing what you need, or just what's fun?", "TOAN"], ["Set a practice goal you can hit on a bad week. Consistency beats intensity.", "TOAN"], ["Timer only is for playing along: songs, lessons, or just exploring ideas.", "TOAN"], ["Close is a fine grade. Holding the BPM while it settles is part of the process.", "TOAN"], ["Warm up slowly. Easy chromatic runs or open chords get your hands ready before the hard stuff.", "Guitar technique"], ["Practice the way you'll play: standing if you'll stand, with a strap, at real volume.", "Learning science"], ["Play it once without stopping, mistakes and all. Real playing means keeping going.", "Guitar technique"], ["Hear it before you play it. Hum or imagine the phrase first, then let your hands follow.", "Guitar technique"], ["Compare yourself to last month, not to other players.", "Mindset"], ["Have fun at the end. Five minutes of just playing reminds you why you practice.", "Mindset"], ["Learn by ear sometimes. Working out a melody trains your ear and your hands together.", "Guitar technique"], ["Play with others when you can. Nothing tests your timing like a real band.", "Guitar technique"]];
   // share the free space evenly between sections (worked out with the dropdowns closed, kept while one is open)
   // the metronome screen always fills evenly: spare room first grows the timer, the BPM (always the same size
   // as the timer, and never wider than its box) and the beat dots; what is left becomes one even gap top to bottom
@@ -3610,7 +3605,7 @@
 
   /* ---------- Visual loop ---------- */
   // vibrate on each beat: the standard vibration where the phone allows it (Android);
-  // on iPhone, toggling a hidden switch gives a light haptic tap (iOS 18 and later)
+  // on iPhone, toggling a hidden switch can give a light haptic tap (iOS 18 and later; not yet working in testing)
   function buzz(strong){
     try{
       if(navigator.vibrate){ navigator.vibrate(strong ? 35 : 18); return; }
@@ -3670,10 +3665,10 @@
   };
   function ico(k){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>'; }
   var STRATS = [
-    {k:'guided',   n:'Guided',     f:'You rate each run Clean, Close or Rough, and the BPM rises, holds or drops to match',
-     x:'After each run you rate it: Clean means every note right and in time, Close means a slip or two, Rough means you stopped or lost the beat. Clean raises the BPM a little, Close keeps it, Rough lowers it, so you always practice at your edge. Each run is recorded so you can listen back. Learn the exercise first, then use Find your BPM to set where you start.'},
     {k:'metro',    n:'Metronome',  f:'Just the click',
      x:'Just the click. Set the BPM and play. Your time is logged to this exercise.'},
+    {k:'guided',   n:'Guided',     f:'Rate each run to adjust the BPM automatically and test your limit',
+     x:'After each run you rate it: Clean means every note right and in time, Close means a slip or two, Rough means you stopped or lost the beat. Clean raises the BPM a little, Close keeps it, Rough lowers it, so you always practice at your edge. Each run is recorded so you can listen back. Learn the exercise first, then use Find your BPM to set where you start.'},
     {k:'silent',   n:'Silent',     f:'The click drops out, you keep time',
      x:'The click plays for a few bars, then drops out. Keep the time yourself until it comes back. If you drift, slow down.'},
     {k:'speed',    n:'Speed',      f:'The BPM rises every few bars',
@@ -3945,9 +3940,9 @@
     var c = $('cele'); c.style.setProperty('--cc', '#d5dae2'); c.classList.remove('tiponly');
     $('celeK').textContent = 'Day streak';
     $('celeT').textContent = st.n + (st.n === 1 ? ' day' : ' days');
-    $('celeS').textContent = today ? 'Practiced today · keep it going' : st.n ? 'Practice today to keep it going' : 'Practice today to start one';
+    $('celeS').textContent = '';
     $('celePlay').innerHTML = '';
-    $('celeTip').innerHTML = 'One rest day a week keeps the streak going.';
+    $('celeTip').innerHTML = '';
     $('celeOk').textContent = 'OK';
     c.classList.add('show');
   });
@@ -4193,11 +4188,11 @@
   }
   var TOURS = {
     home: [
-      {sel:'#donut', shape:'pie', t:'Practice gauge · Your practice time this period'},
-      {sel:'#donut .progtrack', shape:'inner', t:'Practice amount gauge · Counts your time on the metronome'},
-      {sel:'#donut', shape:'ring', t:'Percent gauge · Percent of practice allotted to each subject'},
+      {sel:'#donut', shape:'pie', t:'Practice gauge · Records what subjects you practiced'},
+      {sel:'#donut .progtrack', shape:'inner', t:'Time gauge · Records how much time you practiced'},
+      {sel:'#donut', shape:'ring', t:'Percent gauge · Shows what percent you want to practice each subject'},
       {sel:'#legend .pill', fillDemo:true, t:'Subjects · Tap to open'},
-      {demo:'hold', rows:'#legend .catblk > .row.pill', t:'Identify · Hold a row to find its slice'},
+      {demo:'hold', rows:'#legend .catblk > .row.pill', t:'Identify · Hold a row to find its section'},
       {demo:'move', rows:'#legend .catblk > .row.pill', t:'Move · Hold, then drag'},
       {demo:'merge', rows:'#legend .catblk > .row.pill', t:'Merge · Hold over another row'},
       {demo:'swipe', rows:'#legend .row.pill[data-ec]', t:'Expand · Tap the chevron for settings'},
@@ -4223,7 +4218,6 @@
       {sel:'#durLine', t:'Timer · Run length, tap to close'},
       {sel:'#meterLine', t:'Time signature · Subdivision and count-in, tap to close'},
       {sel:'#back', t:'Back · To learning strategies'},
-      {sel:'#hapBtn', t:'Vibrate · Feel the beat'},
       {sel:'#lastW', t:'Clean BPM · Your fastest clean run'},
       {sel:'#goBtn', t:'Start · Count-in, then the click'}
     ]
@@ -4254,7 +4248,7 @@
     }
     if(k === 'welcome'){
       $('suK').textContent = 'Welcome'; $('suT').textContent = 'TOAN Tracker';
-      $('suX').innerHTML = '<p>TOAN started as a way to keep my own practice honest. Maybe it will help yours.</p>' +
+      $('suX').innerHTML = '<p>This app started as a way to keep my own practice honest. Maybe it will help yours.</p>' +
         '<p>It works best with exercises you already have, from a book, a course or your lessons. Practice them with the metronome and rate each run.</p>' +
         '<p>Over time it shows where your practice has gone, what you’ve been skipping, and which exercises are getting cleaner and faster. When something plateaus, you’ll see it, and you can adjust.</p>';
       $('suN').textContent = ''; $('suNext').textContent = 'Set up';
@@ -4467,6 +4461,28 @@
   // 1.5 seconds each, the same pace as the category row fill; copies of the rings drawn over the real ones
   var ringDemo = null;
   function ringDemoStop(){ if(!ringDemo) return; clearInterval(ringDemo.t); ringDemo.box.remove(); ringDemo = null; }
+  // a sample practice gauge: each subject's colour, split by its percent (even without percents),
+  // shaded like the real gauge; each piece carries data-k so one can be lit while the others dim
+  function samplePie(C){
+    var cats = store.cats, tsum = 0, out = '', off = 0, gapL = 2.2;
+    cats.forEach(function(c){ tsum += c.target > 0 ? c.target : 0; });
+    function pt(rr, a){ return (100 + rr * Math.cos(a)).toFixed(2) + ' ' + (100 + rr * Math.sin(a)).toFixed(2); }
+    cats.forEach(function(c, i){
+      var f = tsum > 0 ? (c.target > 0 ? c.target / tsum : 0) : 1 / cats.length; if(!(f > 0)) return;
+      var L = f * C, p0 = hexToHsl(c.color), deep = hslToHex(p0.h, Math.min(1, p0.s * 1.05), p0.l * 0.55);
+      var a0 = off / C * 2 * Math.PI - Math.PI / 2, a1 = (off + L) / C * 2 * Math.PI - Math.PI / 2, ga = gapL / 2 / 68;
+      if(f < 1){ a0 += ga; a1 -= ga; }
+      var big = a1 - a0 > Math.PI ? 1 : 0, gid = 'spg' + i;
+      var d2 = f >= 1 ? 'M186 100A86 86 0 1 1 14 100A86 86 0 1 1 186 100ZM150 100A50 50 0 1 0 50 100A50 50 0 1 0 150 100Z'
+        : 'M' + pt(86, a0) + 'A86 86 0 ' + big + ' 1 ' + pt(86, a1) + 'L' + pt(50, a1) + 'A50 50 0 ' + big + ' 0 ' + pt(50, a0) + 'Z';
+      var g1 = f >= 1 ? '14 100' : pt(68, a0), g2 = f >= 1 ? '186 100' : pt(68, a1);
+      out += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + g1.split(' ')[0] + '" y1="' + g1.split(' ')[1] + '" x2="' + g2.split(' ')[0] + '" y2="' + g2.split(' ')[1] + '">' +
+             '<stop offset="0" stop-color="' + deep + '" style="stop-color:' + V(deep) + '"/><stop offset="1" stop-color="' + c.color + '" style="stop-color:' + V(c.color) + '"/></linearGradient>' +
+             '<path data-k="' + c.id + '" d="' + d2 + '" fill-rule="evenodd" fill="url(#' + gid + ')" style="transition:opacity .25s ease"/>';
+      off += L;
+    });
+    return out;
+  }
   function ringDemoStart(kind){
     ringDemoStop();
     var donut = $('donut'), r = donut.getBoundingClientRect(), bgp = $('bgPie'); if(!bgp || !r.width) return;
@@ -4483,23 +4499,7 @@
     if(kind === 'pie'){
       // a sample of how the ring will look with practice: each category's colour, split by its target percent
       // (an even split without targets); the real ring stays as it is
-      var cats = store.cats, tsum = 0; cats.forEach(function(c){ tsum += c.target > 0 ? c.target : 0; });
-      var off = 0, gapL = 2.2;
-      cats.forEach(function(c){
-        var f = tsum > 0 ? (c.target > 0 ? c.target / tsum : 0) : 1 / cats.length; if(!(f > 0)) return;
-        var L = f * C, p0 = hexToHsl(c.color), deep = hslToHex(p0.h, Math.min(1, p0.s * 1.05), p0.l * 0.55);
-        var a0 = off / C * 2 * Math.PI - Math.PI / 2, a1 = (off + L) / C * 2 * Math.PI - Math.PI / 2, ga = gapL / 2 / 68;
-        if(f < 1){ a0 += ga; a1 -= ga; }
-        function pt(rr, a){ return (100 + rr * Math.cos(a)).toFixed(2) + ' ' + (100 + rr * Math.sin(a)).toFixed(2); }
-        var big = a1 - a0 > Math.PI ? 1 : 0, gid = 'rdg' + (off.toFixed(0));
-        var d2 = f >= 1 ? 'M186 100A86 86 0 1 1 14 100A86 86 0 1 1 186 100ZM150 100A50 50 0 1 0 50 100A50 50 0 1 0 150 100Z'
-          : 'M' + pt(86, a0) + 'A86 86 0 ' + big + ' 1 ' + pt(86, a1) + 'L' + pt(50, a1) + 'A50 50 0 ' + big + ' 0 ' + pt(50, a0) + 'Z';
-        var g1 = f >= 1 ? '14 100' : pt(68, a0), g2 = f >= 1 ? '186 100' : pt(68, a1);
-        inner += '<linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + g1.split(' ')[0] + '" y1="' + g1.split(' ')[1] + '" x2="' + g2.split(' ')[0] + '" y2="' + g2.split(' ')[1] + '">' +
-                 '<stop offset="0" stop-color="' + deep + '" style="stop-color:' + V(deep) + '"/><stop offset="1" stop-color="' + c.color + '" style="stop-color:' + V(c.color) + '"/></linearGradient>' +
-                 '<path d="' + d2 + '" fill-rule="evenodd" fill="url(#' + gid + ')"/>';
-        off += L;
-      });
+      inner = samplePie(C);
     } else Array.prototype.forEach.call(parts, function(e){ inner += e.outerHTML; });
     // the duration ring shows its full sweep: a silver arc on the track
     if(kind === 'inner') inner += '<circle cx="100" cy="100" r="44" fill="none" stroke="url(#progG)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + ' ' + C.toFixed(2) + '" transform="rotate(-90 100 100)"/>';
@@ -4659,15 +4659,21 @@
     box.appendChild(f);
     f.style.left = (r.left + r.width * 0.42) + 'px'; f.style.top = (r.top + r.height / 2) + 'px';
     var holds = f.children[0], hd = holds.children, fdot = f.children[1], lab = f.children[2];
+    var dr = $('donut').getBoundingClientRect(), NSv = 'http://www.w3.org/2000/svg', mock = document.createElementNS(NSv, 'svg'), CC = 2 * Math.PI * 68;
+    mock.setAttribute('viewBox', '0 0 200 200');
+    mock.style.cssText = 'position:absolute;left:' + dr.left + 'px;top:' + dr.top + 'px;width:' + dr.width + 'px;height:' + dr.height + 'px;overflow:visible;pointer-events:none';
+    mock.innerHTML = '<g transform="translate(100 100) scale(' + FOCUS_SCALE + ') translate(-100 -100)"><circle cx="100" cy="100" r="68" fill="none" stroke="#090b0e" stroke-width="38"/>' + samplePie(CC) + '</g>';
+    box.insertBefore(mock, box.firstChild);
+    function lightMock(k){ Array.prototype.forEach.call(mock.querySelectorAll('path[data-k]'), function(pth){ pth.style.opacity = k === null || pth.getAttribute('data-k') === k ? '1' : '.22'; }); }
     d.cleanup = function(){ matchKey(null); };
     function at(ms, fn){ d.timers.push(setTimeout(function(){ if(demo === d) fn(); }, ms)); }
     function run(){
-      matchKey(null); f.classList.remove('show'); fdot.classList.remove('on'); holds.classList.remove('show'); lab.textContent = '';
+      matchKey(null); lightMock(null); f.classList.remove('show'); fdot.classList.remove('on'); holds.classList.remove('show'); lab.textContent = '';
       Array.prototype.forEach.call(hd, function(x){ x.classList.remove('on'); });
       at(350, function(){ f.classList.add('show'); fdot.classList.add('on'); holds.classList.add('show'); lab.textContent = 'Hold'; });
       [0, 1, 2].forEach(function(k){ at(530 + k * 230, function(){ hd[k].classList.add('on'); }); });
-      at(1300, function(){ holds.classList.remove('show'); matchKey(key, true); lab.textContent = 'Its slice lights up'; });
-      at(3400, function(){ fdot.classList.remove('on'); matchKey(null); lab.textContent = 'Let go'; });
+      at(1300, function(){ holds.classList.remove('show'); matchKey(key, true); lightMock(key); lab.textContent = 'Its section lights up'; });
+      at(3400, function(){ fdot.classList.remove('on'); matchKey(null); lightMock(null); lab.textContent = 'Let go'; });
       at(3900, function(){ f.classList.remove('show'); lab.textContent = ''; });
       at(4700, run);
     }
